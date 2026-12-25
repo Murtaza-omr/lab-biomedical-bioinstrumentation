@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="wave">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 23 — مختبر الهندسة الطبية الحيوية وأجهزة القياس الحيوية | Biomedical Engineering &amp; Bioinstrumentation Lab</title>
+<meta name="description" content="مختبر جامعي تفاعلي تعليمي: مضخّم إشارات حيوية وCMRR وضوضاء جونسون، معدل قلب وHRV وQTc موسوم، تأكسج نبضي بمعايرة تجريبية موسومة، ديناميكا دم وبوازوي، تنفس وغاز سنخي مبسط موسوم، موجات فوق صوتية ودوبلر، فيزياء RC تعليمية، وتحليل إشارة CSV قمم وDFT — لا تشخيص طبي ولا قياس سريري. Interactive educational university lab: bioelectric amplifier, CMRR and Johnson noise; heart rate, HRV and labelled QTc; pulse oximetry with labelled empirical calibration; hemodynamics and Poiseuille flow; respiration and labelled simplified alveolar gas; ultrasound and Doppler; educational RC physics; and biosignal CSV peak/DFT analysis — no medical diagnosis, no clinical measurement.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23f43f3f%22/></svg>">
+<meta name="author" content="Developer Mortada">
+<meta property="og:title" content="LAB 23 — Biomedical Engineering &amp; Bioinstrumentation Lab">
+<meta property="og:description" content="MURTAZA ENGINEERING &amp; TECHNOLOGY LABS — Developer: MURTAZA">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://murtaza-omr.github.io/lab-biomedical-bioinstrumentation/">
+<style>
+
+:root{--bg:#050b18;--bg2:#0a1428;--card:#0d1a33;--card2:#101f3d;--ink:#eaf4ff;--mut:#9db8d8;--em:#34ffb2;--ice:#38e1ff;--vio:#8a7dff;--pink:#ff5ea8;--warn:#ffd166;--bad:#ff6b6b;--line:rgba(56,225,255,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(138,125,255,.22),transparent 60%),radial-gradient(1000px 500px at 10% 0%,rgba(52,255,178,.14),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:var(--ice)}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 90px;position:relative;z-index:1}
+header.hero{padding:34px 0 10px;text-align:center}
+.kicker{letter-spacing:.22em;font-weight:800;color:var(--em);font-size:.82rem}
+h1{font-size:clamp(1.6rem,5vw,2.9rem);margin:.25em 0 .15em;line-height:1.3}
+.sub{color:var(--mut);max-width:880px;margin:0 auto}
+.dev{font-weight:800;color:var(--ice)}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+.btn,button.act,label.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(56,225,255,.08);color:var(--ink);text-decoration:none;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn:hover,button.act:hover,label.act:hover{background:rgba(56,225,255,.18)}
+button.act.primary{background:linear-gradient(90deg,rgba(52,255,178,.25),rgba(56,225,255,.25))}
+.langbar{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.langbar button{min-width:88px}
+.langbar button[aria-pressed="true"]{background:rgba(52,255,178,.28);border-color:var(--em)}
+section{margin-top:34px}
+h2{font-size:clamp(1.3rem,3.4vw,1.9rem);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 14px;max-width:940px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px;min-height:104px}
+.kpi .kl{color:var(--mut);font-size:.86rem;font-weight:700}
+.kpi .kv{font-size:clamp(1.02rem,4.2vw,1.45rem);font-weight:900;color:var(--em);direction:ltr;text-align:start;unicode-bidi:isolate;word-break:break-word;overflow-wrap:anywhere;line-height:1.3}
+.kpi.warn{border-color:rgba(255,209,102,.75)}.kpi.warn .kv{color:var(--warn)}
+.kpi.bad{border-color:rgba(255,107,107,.8)}.kpi.bad .kv{color:var(--bad)}
+.kpi .ku{color:var(--ice);font-size:.85rem;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid2>*{min-width:0}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px 16px}
+.ctl label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+.ctl .row{display:flex;align-items:center;gap:8px}
+.ctl input[type=number],.ctl input[type=text]{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:6px 8px;font-size:1rem;direction:ltr}
+.ctl select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:6px 8px;font-size:1rem}
+.ctl .unit{color:var(--mut);font-size:.85rem;white-space:nowrap}
+textarea{width:100%;min-height:110px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.results{margin-top:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:320px}
+th,td{padding:8px 10px;border-bottom:1px solid rgba(56,225,255,.16);text-align:start;vertical-align:top}
+th{color:var(--ice)}
+td.v{font-weight:800;color:var(--em);direction:ltr;text-align:end;white-space:nowrap;unicode-bidi:isolate}
+html[dir=ltr] td.v{text-align:right}
+.warnbox{margin-top:12px;display:grid;gap:8px}
+.warn{border:1px solid rgba(255,209,102,.55);background:rgba(255,209,102,.1);color:#ffe9b0;border-radius:12px;padding:10px 12px;font-weight:700}
+.warn.bad{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.1);color:#ffc4c4}
+.warn.ok{border-color:rgba(52,255,178,.5);background:rgba(52,255,178,.08);color:#c9ffe9}
+canvas.plot{width:100%;height:auto;display:block;background:rgba(4,10,26,.65);border:1px solid var(--line);border-radius:16px;direction:ltr}
+.figcap{color:var(--mut);font-size:.9rem;margin-top:6px}
+.eq{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(4,10,26,.6);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.filewrap{position:relative;display:inline-flex}
+.filewrap input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.filewrap input[type=file]:focus-visible+label{outline:3px solid var(--em);outline-offset:2px}
+#eventLog{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto}
+#eventLog li{border:1px solid rgba(56,225,255,.18);border-radius:10px;padding:7px 10px;color:var(--mut);font-size:.92rem}
+#eventLog b{color:var(--ice)}
+footer{margin-top:44px;text-align:center;color:var(--mut)}
+footer .card{padding:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Sabouna AI */
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,#ff9a9a,#f43f3f 45%,#b3001b 100%);box-shadow:0 12px 34px rgba(244,63,63,.5);cursor:pointer;z-index:60;padding:0}
+#sabBtn .eye{position:absolute;top:24px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;width:6px;height:8px;background:#141414;border-radius:50%;left:3.5px;top:4.5px}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:18px;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:linear-gradient(180deg,#12244a,#0a1730);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:61;overflow:hidden}
+#sabPanel.open{display:flex}
+#sabHead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:900}
+#sabHead button{background:none;border:none;color:var(--ink);font-size:1.3rem;cursor:pointer;min-width:44px;min-height:44px}
+#sabMsgs{padding:12px 14px;overflow-y:auto;display:grid;gap:8px;flex:1}
+.msg{border-radius:14px;padding:9px 12px;max-width:92%;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(56,225,255,.12);justify-self:start}
+.msg.user{background:rgba(52,255,178,.18);justify-self:end}
+#sabQuick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+#sabQuick button{border:1px solid var(--line);background:rgba(56,225,255,.08);color:var(--ink);border-radius:999px;padding:7px 11px;cursor:pointer;min-height:44px;font-size:.85rem}
+#sabForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#sabInput{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:8px 10px;font-size:1rem}
+@media(max-width:480px){.kpis{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}.card{padding:14px}table{min-width:250px}footer a{display:inline-block;padding:8px 2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+label.ctl{display:block}label.ctl>span:first-child{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+canvas.plot{width:100%;height:auto;display:block;background:rgba(4,10,26,.45);border:1px solid var(--line);border-radius:14px;margin-top:14px}
+.tablewrap{overflow-x:auto}h3{margin:22px 0 8px}
+td.v{white-space:normal!important;overflow-wrap:anywhere}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px}
+.filewrap:focus-within{outline:3px solid var(--em);outline-offset:2px}
+.howto{margin-top:16px}.howto ol{margin:8px 0;padding-inline-start:22px;color:var(--mut)}
+
+
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — حركة محسوسة فوراً على الهاتف بدون لمس ===== */
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes mz-spin{to{--mz-ang:360deg}}
+@keyframes mz-flow{to{background-position:200% 50%}}
+@keyframes mz-glowpulse{0%,100%{box-shadow:0 0 0 1px rgba(56,225,255,.25),0 8px 32px rgba(0,0,0,.35),0 0 22px rgba(52,255,178,.10)}50%{box-shadow:0 0 0 1px rgba(138,125,255,.45),0 8px 32px rgba(0,0,0,.35),0 0 34px rgba(56,225,255,.28)}}
+@keyframes mz-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mz-pulse-ic{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(56,225,255,.4))}50%{transform:scale(1.14);filter:drop-shadow(0 0 9px rgba(52,255,178,.85))}}
+@keyframes mz-shine{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes mz-kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-1.5%,1.5%)}}
+@keyframes mz-barflow{to{background-position:200% 0}}
+.mz-scene{position:relative;height:300px;max-width:1180px;margin:16px auto 8px;border-radius:26px;overflow:hidden;
+ background:radial-gradient(120% 160% at 50% 0%,rgba(20,60,110,.55),rgba(4,10,26,.92) 65%);
+ border:1px solid rgba(56,225,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 44px rgba(56,225,255,.18),inset 0 0 60px rgba(138,125,255,.12)}
+.mz-scene::before{content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--mz-ang),#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:mz-spin 6s linear infinite}
+.mz-scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.mz-scene .mz-cap{position:absolute;bottom:12px;inset-inline:0;text-align:center;font-weight:900;letter-spacing:.16em;
+ font-size:.8rem;color:#c9f6ff;text-shadow:0 0 14px rgba(56,225,255,.9);pointer-events:none}
+@media(max-width:640px){.mz-scene{height:270px;margin-inline:10px}}
+h1{background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+ animation:mz-flow 7s linear infinite;filter:drop-shadow(0 0 16px rgba(56,225,255,.35))}
+.card,.kpi,.tile,.panel,.stat,.glass{position:relative;overflow:hidden;animation:mz-glowpulse 4.5s ease-in-out infinite}
+.card:nth-child(3n),.kpi:nth-child(3n){animation-delay:1.2s}.card:nth-child(3n+1),.kpi:nth-child(3n+1){animation-delay:2.4s}
+.card::before,.kpi::before,.panel::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;pointer-events:none;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 5s linear infinite}
+.ic,svg.ic,.icon{animation:mz-float 3.6s ease-in-out infinite;transform-origin:center}
+.card .ic,.kpi .ic{animation:mz-pulse-ic 3s ease-in-out infinite}
+h2{position:relative}
+h2::after{content:"";display:block;height:3px;width:min(220px,60%);margin-top:8px;border-radius:3px;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 4s linear infinite}
+button,.btn,.act{position:relative;overflow:hidden}
+button::after,.btn::after,.act::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:mz-shine 3.8s ease-in-out infinite}
+img{animation:mz-kenburns 14s ease-in-out infinite alternate}
+.mz-particles{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.55;filter:saturate(1.7) brightness(1.6)}
+@media(prefers-reduced-motion:reduce){.mz-scene::before,h1,.card,.kpi,.tile,.panel,.stat,.glass,.ic,svg.ic,.icon,
+ h2::after,button::after,.btn::after,.act::after,img,.card::before,.kpi::before,.panel::before{animation:none!important}
+ .mz-particles{display:none}}
+
+
+#csvFile:focus-visible+label.act{outline:3px solid var(--em);outline-offset:2px}
+[aria-invalid="true"]{border-color:var(--bad)!important;box-shadow:0 0 0 2px rgba(255,107,107,.55)}
+button:disabled{opacity:.5;cursor:wait}
+canvas.plot{width:100%;height:auto;display:block}
+/* LAB23 fix pass: skip link, icons, KPI status, phone fold, paint, forced-colors */
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:#0d1a33;color:var(--em);border:1px solid var(--em);border-radius:10px;padding:10px 16px;font-weight:800;transition:top .2s}
+.skip:focus{top:12px}
+h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .ic{width:30px;height:30px;flex:none;color:var(--em)}
+.kpi .ic{width:22px;height:22px;color:var(--ice);vertical-align:-5px;margin-inline-end:6px}
+.kpi .ks{font-size:.78rem;font-weight:800;margin-top:4px}
+.kpi.warn .ks{color:var(--warn)}.kpi.bad .ks{color:var(--bad)}.kpi .ks.ok{color:var(--em)}
+.card,.kpi{animation:none}
+button::after,.btn::after,.act::after{animation:none;opacity:0}
+button.act.primary::after{animation:mz-shine 3.8s ease-in-out infinite;opacity:1}
+#sabBtn{animation:mz-sab-idle 3.6s ease-in-out infinite}
+@keyframes mz-sab-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+h1{color:#38e1ff}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1{color:#38e1ff;-webkit-text-fill-color:currentColor;background:none}}
+@media(forced-colors:active){h1{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none;filter:none;animation:none}
+ .card,.kpi,.btn,button.act{forced-color-adjust:auto}button::after,.btn::after,.act::after{display:none}
+ #sabBtn{animation:none;border:2px solid ButtonText}}
+@media(max-width:640px){
+ header.hero{padding:12px 0 4px}
+ .kicker{font-size:.68rem;letter-spacing:.12em}
+ h1{font-size:1.32rem;margin:.15em 0}
+ .sub{font-size:.88rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .dev{font-size:.85rem;margin:.3em 0}
+ .mz-scene{height:185px;margin:8px 0 4px}
+ nav.top{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;margin:10px 0 2px;scrollbar-width:thin}
+ nav.top .btn{flex:none;min-height:40px;padding:7px 12px;font-size:.88rem}
+ .langbar{margin-top:6px}
+ section{margin-top:22px}
+ #sabQuick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+ #sabQuick button{flex:none;max-width:78vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .kpi{padding:10px;min-height:0}
+ table{min-width:0}
+ th,td{padding:7px 6px}
+ td.v{width:46%;min-width:104px}
+}
+@media(prefers-reduced-motion:reduce){#sabBtn{animation:none!important}}
+@media(max-width:640px){
+ nav.top,#sabQuick{scrollbar-width:none;-ms-overflow-style:none}
+ nav.top::-webkit-scrollbar,#sabQuick::-webkit-scrollbar{display:none;width:0;height:0}
+ #sabBtn{width:56px;height:56px;bottom:10px;inset-inline-end:10px}
+ #sabBtn .eye{top:20px;width:11px;height:15px}
+ #sabBtn .eye.l{left:12px}#sabBtn .eye.r{right:12px}
+ .langbar{padding-inline:64px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+<noscript><p style="padding:14px;border:1px solid #ffd166;border-radius:12px">هذا المختبر التفاعلي يحتاج JavaScript للحسابات الحية. · This interactive lab needs JavaScript for live calculations.</p></noscript>
+<header class="hero">
+<div class="kicker">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 23</div>
+<h1 data-ar="مختبر الهندسة الطبية الحيوية وأجهزة القياس الحيوية" data-en="Biomedical Engineering &amp; Bioinstrumentation Lab">مختبر الهندسة الطبية الحيوية وأجهزة القياس الحيوية</h1>
+<p class="sub" data-ar="مختبر جامعي تفاعلي بحسابات حقيقية: مضخّم إشارات حيوية بمقسّم جهد وCMRR وضوضاء جونسون، معدل قلب وHRV وQTc بصيغ موسومة، تأكسج نبضي بمعايرة تجريبية موسومة، ديناميكا دم وبوازوي ورينولدز، تنفس وغاز سنخي مبسط موسوم، موجات فوق صوتية ودوبلر، فيزياء RC تعليمية لمزيل الرجفان، وتحليل إشارة حيوية من CSV بكشف قمم وDFT — كل تقريب موسوم وحدوده موثقة. تعليمي فقط: لا تشخيص طبي ولا قياس سريري." data-en="An interactive university lab with real calculations: bioelectric amplifier with voltage-divider attenuation, CMRR and Johnson noise; heart rate, HRV and labelled QTc formulas; pulse oximetry with a labelled empirical calibration; hemodynamics with Poiseuille flow and Reynolds number; respiration with a labelled simplified alveolar-gas equation; ultrasound and Doppler; educational defibrillator RC physics; and biosignal CSV analysis with peak detection and DFT — every approximation is labelled with documented limits. Educational only: no medical diagnosis and no clinical measurement.">مختبر جامعي تفاعلي: مضخّم حيوي وHRV وتأكسج نبضي وديناميكا دم وتنفس وموجات فوق صوتية وRC تعليمي وCSV — تعليمي فقط، لا تشخيص ولا قياس سريري.</p>
+<p class="dev" data-ar="المطور مرتضى / Developer Mortada · Developer: MURTAZA" data-en="Developer Mortada / المطور مرتضى · Developer: MURTAZA">المطور مرتضى / Developer Mortada · Developer: MURTAZA</p>
+<nav class="top" aria-label="أقسام المختبر" data-ar-label="أقسام المختبر" data-en-label="Lab sections">
+<a class="btn" href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a class="btn" href="#amplifier" data-ar="المضخّم الحيوي" data-en="Bioelectric amplifier">المضخّم الحيوي</a>
+<a class="btn" href="#hrv" data-ar="القلب وHRV" data-en="Heart rate &amp; HRV">القلب وHRV</a>
+<a class="btn" href="#oximetry" data-ar="التأكسج النبضي" data-en="Pulse oximetry">التأكسج النبضي</a>
+<a class="btn" href="#hemodynamics" data-ar="ديناميكا الدم" data-en="Hemodynamics">ديناميكا الدم</a>
+<a class="btn" href="#respiratory" data-ar="التنفس والغازات" data-en="Respiratory &amp; gases">التنفس والغازات</a>
+<a class="btn" href="#ultrasound" data-ar="الموجات فوق الصوتية" data-en="Ultrasound &amp; Doppler">الموجات فوق الصوتية</a>
+<a class="btn" href="#defibrillator" data-ar="مزيل الرجفان RC" data-en="Defibrillator RC">مزيل الرجفان RC</a>
+<a class="btn" href="#data" data-ar="إشارة CSV" data-en="Biosignal CSV">إشارة CSV</a>
+<a class="btn" href="#theory" data-ar="النظرية والحدود" data-en="Theory &amp; limits">النظرية والحدود</a>
+<a class="btn" href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a>
+</nav>
+<div class="langbar" role="group" aria-label="اللغة" data-ar-label="اللغة" data-en-label="Language">
+<button type="button" class="act" id="langAr" aria-pressed="true">العربية</button>
+<button type="button" class="act" id="langEn" aria-pressed="false">English</button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section id="dashboard">
+<h2 ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14h4l2-6 3 10 2-4h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ar="لوحة التحكم الحية" data-en="Live dashboard">لوحة التحكم الحية</span></h2>
+<p class="lead" data-ar="14 مؤشراً محسوباً لحظياً من وحدات المضخّم والقلب والتأكسج وديناميكا الدم والتنفس والموجات فوق الصوتية ومزيل الرجفان أدناه — غيّر أي قيمة وستتحدث اللوحة والرسوم فوراً. لا أرقام زينة. تعليمي فقط: لا تشخيص طبي ولا قياس سريري." data-en="14 indicators computed live from the amplifier, heart-rate, oximetry, hemodynamics, respiratory, ultrasound and defibrillator modules below — change any value and the dashboard and charts update instantly. No decorative numbers. Educational only: no medical diagnosis and no clinical measurement.">14 مؤشراً محسوباً لحظياً — غيّر أي قيمة وستتحدث اللوحة فوراً. تعليمي فقط.</p>
+<div class="kpis" id="kpis"></div>
+<p class="sr" id="liveSummary" aria-live="polite"></p>
+<div class="card howto">
+<h3 data-ar="طريقة الاستخدام" data-en="How to use">طريقة الاستخدام</h3>
+<ol>
+<li data-ar="ابدأ من لوحة التحكم: 14 مؤشراً حياً من الوحدات السبع الأولى (وحدة CSV منفصلة). كل وحدة مستقلة بمدخلاتها." data-en="Start at the dashboard: 14 live indicators from the first seven modules (CSV module is separate). Each module has its own inputs.">ابدأ من لوحة التحكم: 14 مؤشراً حياً.</li>
+<li data-ar="ارفع مقاومة القطب أو خفّض مقاومة الدخل وراقب توهين مقسّم الجهد، وجرّب CMRR وعرض النطاق على خطأ النمط المشترك وضوضاء جونسون وSNR." data-en="Raise electrode impedance or lower input impedance to see voltage-divider attenuation; try CMRR and bandwidth on common-mode error, Johnson noise and SNR.">جرّب مقاومة القطب وCMRR وعرض النطاق.</li>
+<li data-ar="استبدل قائمة RR الاصطناعية الموسومة بفواصل قلبك (ms، بين 200 و3000) وراقب HR وSDNN وRMSSD وpNN50 وQTc — صيغ تعليمية لا تشخيص." data-en="Replace the labelled synthetic RR list with your own intervals (ms, 200–3000) and watch HR, SDNN, RMSSD, pNN50 and QTc — educational formulas, not a diagnosis.">استبدل قائمة RR ببياناتك.</li>
+<li data-ar="غيّر AC/DC عند 660 و940 nm لنسبة R وSpO2 التجريبية الموسومة، ثم ضغوط الدم وحجم الضربة لـMAP والنتاج القلبي وSVR وتدفق بوازوي." data-en="Change AC/DC at 660 and 940 nm for ratio R and the labelled empirical SpO2, then blood pressures and stroke volume for MAP, cardiac output, SVR and Poiseuille flow.">غيّر AC/DC وضغوط الدم.</li>
+<li data-ar="اضبط VT ومعدل التنفس والحيز الميت للتهوية السنخية وPAO2، وزاوية دوبلر لسرعة الدم (تحذير عند 80° فأكثر)، وسعة وجهد RC لطاقة التفريغ التعليمية." data-en="Tune VT, respiratory rate and dead space for alveolar ventilation and PAO2, Doppler angle for blood velocity (warning at 80° and above), and RC capacitance/voltage for educational discharge energy.">اضبط التنفس ودوبلر وRC.</li>
+<li data-ar="استورد CSV إشارة time_s,value لكشف القمم ومعدل القلب والتردد المهيمن بـDFT، وصدّر CSV/JSON، واسأل صابونة AI عن بياناتك الحية." data-en="Import a biosignal CSV time_s,value for peak detection, heart rate and DFT dominant frequency, export CSV/JSON, and ask Sabouna AI about your live data.">استورد CSV وصدّر النتائج واسأل صابونة AI.</li>
+</ol>
+<div class="btnrow">
+<button type="button" class="act primary" id="exportCsv" data-ar="تصدير النتائج CSV" data-en="Export results CSV">تصدير النتائج CSV</button>
+<button type="button" class="act" id="exportJson" data-ar="تصدير النتائج JSON" data-en="Export results JSON">تصدير النتائج JSON</button>
+</div>
+<h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3>
+<ul id="eventLog" aria-live="polite"></ul>
+</div>
+</section>
+
+<section id="amplifier">
+<h2 ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h5l2-7 4 14 2-7h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ar="١ — مضخّم الإشارات الحيوية" data-en="1 — Bioelectric amplifier">١ — مضخّم الإشارات الحيوية</span></h2>
+<p class="lead" data-ar="توهين مقسّم جهد بين مقاومة القطب Ze ومقاومة دخل المضخّم Zin: ‏Zin/(Zin+Ze)، وكسب خطي 10^(dB/20)، وخطأ نمط مشترك مكافئ للدخل Vcm/10^(CMRR/20)، وضوضاء جونسون حرارية √(4kTR·ENBW) بمقاومة مصدر Ze وحرارة مدخلة وعرض نطاق مكافئ للضوضاء ENBW=(π/2)·B لقطب واحد عند fc=B (مطبّق وموسوم)، وSNR بمرجع موحّد: الإشارة وضوضاء جونسون كلتاهما بعد مقسّم الجهد نفسه (أو قبلَه — النسبة واحدة)، جونسون فقط (حد متفائل موسوم: ضوضاء المضخّم و1/f والتداخل غير مشمولة)، وتحذير تشبّع موسوم عند جهد خرج عبثي بلا نموذج سكة تغذية. استجابة التردد في الرسم قطب واحد مبسط موسوم عند fc=B." data-en="Voltage-divider attenuation between electrode impedance Ze and amplifier input impedance Zin: Zin/(Zin+Ze); linear gain 10^(dB/20); input-referred common-mode error Vcm/10^(CMRR/20); Johnson thermal noise √(4kTR·ENBW) with source resistance Ze, entered temperature and equivalent noise bandwidth ENBW=(π/2)·B for a single pole at fc=B (applied and labelled); and ECG SNR with a unified reference — signal and Johnson noise both after the same voltage divider (or both before it; the ratio is identical) — Johnson only (labelled optimistic bound: amplifier, 1/f and interference noise are not included), plus a labelled saturation warning at absurd output voltage with no supply-rail model. The plotted frequency response is a labelled simplified single pole at fc=B.">مقسّم جهد Ze/Zin وكسب وCMRR وضوضاء جونسون وSNR موسوم.</p>
+<div class="card">
+<div class="controls" id="amplifierCtl"></div>
+<div class="results" id="amplifierOut"></div>
+<div class="warnbox" role="status" id="amplifierWarn"></div>
+<canvas class="plot" id="amplifierCanvas" width="1100" height="520" role="img" aria-label="استجابة تردد المضخّم" data-ar-label="كسب المضخّم بالديسيبل مقابل التردد، نموذج قطب واحد مبسط موسوم" data-en-label="Amplifier gain in dB versus frequency, labelled simplified single-pole model"></canvas>
+<p class="figcap" data-ar="كسب dB مقابل التردد بنموذج قطب واحد مبسط موسوم (fc = عرض النطاق المدخل)؛ النقطة عند fc حيث الكسب أقل بـ3 dB." data-en="Gain in dB versus frequency, labelled simplified single-pole model (fc = entered bandwidth); dot at fc where gain is 3 dB down.">كسب مقابل تردد، قطب واحد مبسط موسوم.</p>
+</div>
+</section>
+
+<section id="hrv">
+<h2 ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.6-9-9c-1.2-2.7.4-6 3.5-6C9 5 11 7 12 8c1-1 3-3 5.5-3C20.6 5 22.2 8.3 21 11c-2 4.4-9 9-9 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-ar="٢ — معدل القلب وHRV وQTc" data-en="2 — Heart rate, HRV &amp; QTc">٢ — معدل القلب وHRV وQTc</span></h2>
+<p class="lead" data-ar="فواصل RR بالمللي ثانية (افتراضياً عيّنة اصطناعية موسومة صراحة، استبدلها ببياناتك؛ تحقق صارم: كل قيمة بين 200 و3000 ms وإلا تُرفض القائمة كلها مع عدّ المرفوضة وإظهارها، وسقف معلن 10000 فاصل تُرفض القائمة فوقه صراحة). HR من متوسط RR، وSDNN انحراف معياري عيّني (n−1) موسوم، وRMSSD جذر متوسط مربعات الفروق المتتالية، وpNN50 نسبة الفروق فوق 50 ms، وQTc بصيغتي Bazett ‏QT/√RR وFridericia ‏QT/∛RR محسوباً من متوسط RR للقائمة كلها (موسوم صراحة: ليس QTc لكل نبضة، وRR بالثواني) مع تحذير اتساق عند QT≥متوسط RR — صيغ موسومة تعليمية، ليست تشخيصاً ولا تقييماً سريرياً." data-en="RR intervals in milliseconds (default is an explicitly labelled synthetic sample — replace it with your data; strict validation: every value must be 200–3000 ms or the whole list is rejected with the rejected entries counted and shown, and a declared cap of 10000 intervals above which the list is explicitly rejected). HR from mean RR, SDNN as labelled sample standard deviation (n−1), RMSSD from successive differences, pNN50 as the share of differences above 50 ms, and QTc by Bazett QT/√RR and Fridericia QT/∛RR computed from the mean RR of the whole list (explicitly labelled: not per-beat QTc, RR in seconds) with a consistency warning when QT≥mean RR — labelled educational formulas, not a diagnosis or clinical assessment.">RR وHR وSDNN وRMSSD وpNN50 وQTc موسوم، لا تشخيص.</p>
+<div class="card">
+<div class="controls" id="hrvCtl"></div>
+<label for="rrText" data-ar="فواصل RR (ms) — افصل بمسافة أو فاصلة أو سطر" data-en="RR intervals (ms) — separate by space, comma or line">فواصل RR (ms)</label>
+<textarea id="rrText" rows="4" dir="ltr" aria-invalid="false" aria-describedby="hrvWarn" style="margin:8px 0">812 845 798 823 860 801 779 834 852 815 790 826 841 805 818 833</textarea>
+<div class="btnrow">
+<button type="button" class="act" id="rrSample" data-ar="عيّنة RR اصطناعية موسومة" data-en="Labelled synthetic RR sample">عيّنة RR اصطناعية موسومة</button>
+</div>
+<div class="results" id="hrvOut"></div>
+<div class="warnbox" role="status" id="hrvWarn"></div>
+<canvas class="plot" id="hrvCanvas" width="1100" height="520" role="img" aria-label="مخطط فواصل RR" data-ar-label="فواصل RR المتتالية بالمللي ثانية مقابل رقم النبضة" data-en-label="Successive RR intervals in milliseconds versus beat index"></canvas>
+<p class="figcap" data-ar="Tachogram: فواصل RR مقابل رقم النبضة؛ الخط المتقطع عند المتوسط." data-en="Tachogram: RR intervals versus beat index; dashed line at the mean.">فواصل RR مقابل رقم النبضة.</p>
+</div>
+</section>
+
+<section id="oximetry">
+<h2 ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12h3l1.5-3 2 5L15 12h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ar="٣ — قياس التأكسج النبضي" data-en="3 — Pulse oximetry">٣ — قياس التأكسج النبضي</span></h2>
+<p class="lead" data-ar="نسبة النسب R = ‏(AC/DC)660 / ‏(AC/DC)940، وSpO2 بمعايرة تجريبية موسومة SpO2 ≈ 110 − 25R مقصوصة إلى 70–100٪ مع تحذير صريح خارجها، ومؤشر تروية PI = ‏(AC/DC)×100٪ لكل طول موجي، وامتصاص Beer–Lambert ‏A = ε·c·l ونفاذية T = 10^(−A). تحذير صريح: معايرة تجريبية تعليمية تقريبية — ليست قياساً سريرياً ولا بديلاً عن جهاز معاير." data-en="Ratio of ratios R = (AC/DC)660 / (AC/DC)940; SpO2 from the labelled empirical calibration SpO2 ≈ 110 − 25R, clipped to 70–100% with an explicit warning outside that range; perfusion index PI = (AC/DC)×100% per wavelength; and Beer–Lambert absorbance A = ε·c·l with transmittance T = 10^(−A). Explicit warning: an approximate educational empirical calibration — not a clinical measurement and no substitute for a calibrated device.">R وSpO2 تجريبية موسومة وPI وBeer–Lambert — لا قياس سريري.</p>
+<div class="card">
+<div class="controls" id="oximetryCtl"></div>
+<div class="results" id="oximetryOut"></div>
+<div class="warnbox" role="status" id="oximetryWarn"></div>
+<canvas class="plot" id="oximetryCanvas" width="1100" height="520" role="img" aria-label="SpO2 التجريبية مقابل R" data-ar-label="SpO2 بالمعايرة التجريبية الموسومة مقابل نسبة النسب R" data-en-label="SpO2 from the labelled empirical calibration versus ratio of ratios R"></canvas>
+<p class="figcap" data-ar="SpO2 = 110 − 25R (تجريبية موسومة، مقصوصة 70–100٪) مقابل R؛ النقطة عند قيمك." data-en="SpO2 = 110 − 25R (labelled empirical, clipped 70–100%) versus R; dot at your values.">SpO2 التجريبية مقابل R.</p>
+</div>
+</section>
+
+<section id="hemodynamics">
+<h2 ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3 4.5 6 8 6 11a6 6 0 1 1-12 0c0-3 3-6.5 6-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-ar="٤ — ديناميكا الدم" data-en="4 — Hemodynamics">٤ — ديناميكا الدم</span></h2>
+<p class="lead" data-ar="متوسط ضغط شرياني MAP = DBP + ‏(SBP−DBP)/3 (تقريب موسوم) وضغط نبضي، ونتاج قلبي CO = HR×SV، ومقاومة وعائية جهازية SVR = ‏(MAP−CVP)/CO بوحدات Wood وdyn·s·cm⁻⁵ (×80)، ومقاومة بوازوي R = 8µL/(πr⁴) وتدفق Q = ΔP/R لوعاء أسطواني، وعدد رينولدز وإجهاد قص جداري τ = 4µQ/(πr³). نموذج نيوتني صلب الجدار ثابت التدفق موسوم — الدم نابض وغير نيوتني والوعاء مرن في الواقع." data-en="Mean arterial pressure MAP = DBP + (SBP−DBP)/3 (labelled approximation) and pulse pressure; cardiac output CO = HR×SV; systemic vascular resistance SVR = (MAP−CVP)/CO in Wood units and dyn·s·cm⁻⁵ (×80); Poiseuille resistance R = 8µL/(πr⁴) and flow Q = ΔP/R for a cylindrical vessel; Reynolds number and wall shear stress τ = 4µQ/(πr³). Labelled Newtonian, rigid-wall, steady-flow model — real blood is pulsatile and non-Newtonian and vessels are compliant.">MAP وCO وSVR وبوازوي ورينولدز وقص جداري، نموذج موسوم.</p>
+<div class="card">
+<div class="controls" id="hemodynamicsCtl"></div>
+<div class="results" id="hemodynamicsOut"></div>
+<div class="warnbox" role="status" id="hemodynamicsWarn"></div>
+<canvas class="plot" id="hemodynamicsCanvas" width="1100" height="520" role="img" aria-label="تدفق بوازوي مقابل نصف القطر" data-ar-label="تدفق بوازوي مقابل نصف قطر الوعاء عند فرق الضغط المدخل" data-en-label="Poiseuille flow versus vessel radius at the entered pressure difference"></canvas>
+<p class="figcap" data-ar="تدفق Q مقابل نصف قطر الوعاء (قانون r⁴) عند ΔP واللزوجة والطول المدخلة؛ النقطة عند نصف قطرك." data-en="Flow Q versus vessel radius (r⁴ law) at the entered ΔP, viscosity and length; dot at your radius.">تدفق مقابل نصف قطر، قانون r⁴.</p>
+</div>
+</section>
+
+<section id="respiratory">
+<h2 ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v7M12 11c-3 0-6 2-6 6v3h5v-6M12 11c3 0 6 2 6 6v3h-5v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ar="٥ — التنفس وتبادل الغازات" data-en="5 — Respiratory &amp; gas exchange">٥ — التنفس وتبادل الغازات</span></h2>
+<p class="lead" data-ar="تهوية دقيقة VT×RR وسنخية (VT−VD)×RR، ونسبة FEV1/FVC من حجمين مدخلين، ومطاوعة ΔV/ΔP، ومعادلة غاز سنخي مبسطة موسومة PAO2 = FiO2(Patm−47) − PaCO2/RQ وفرق A–a = PAO2 − PaO2، وكسر تحويلة تقريبي موسوم من التشبع فقط (100−SaO2)/(100−SvO2) مهملاً الهيموغلوبين والأكسجين الذائب. تعليمي موسوم — لا تشخيص ولا تقييم سريري." data-en="Minute ventilation VT×RR and alveolar ventilation (VT−VD)×RR; FEV1/FVC from two entered volumes; compliance ΔV/ΔP; labelled simplified alveolar-gas equation PAO2 = FiO2(Patm−47) − PaCO2/RQ with A–a difference PAO2 − PaO2; and a labelled saturation-only approximate shunt fraction (100−SaO2)/(100−SvO2) ignoring hemoglobin and dissolved oxygen. Labelled educational model — no diagnosis or clinical assessment.">تهوية ومطاوعة وPAO2 مبسطة موسومة وتحويلة تقريبية موسومة.</p>
+<div class="card">
+<div class="controls" id="respiratoryCtl"></div>
+<div class="results" id="respiratoryOut"></div>
+<div class="warnbox" role="status" id="respiratoryWarn"></div>
+<canvas class="plot" id="respiratoryCanvas" width="1100" height="520" role="img" aria-label="التهوية مقابل معدل التنفس" data-ar-label="التهوية الدقيقة والسنخية مقابل معدل التنفس" data-en-label="Minute and alveolar ventilation versus respiratory rate"></canvas>
+<p class="figcap" data-ar="تهوية دقيقة (سماوي) وسنخية (زمردي) مقابل معدل التنفس عند VT وVD الحاليين؛ النقطة عند معدلك." data-en="Minute (ice) and alveolar (emerald) ventilation versus respiratory rate at current VT and VD; dot at your rate.">تهوية مقابل معدل تنفس.</p>
+</div>
+</section>
+
+<section id="ultrasound">
+<h2 ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5a10 10 0 0 1 0 14M8 8a6 6 0 0 1 0 8M12 10.5a3 3 0 0 1 0 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="12" r="2.4" fill="currentColor"/></svg><span data-ar="٦ — الموجات فوق الصوتية ودوبلر" data-en="6 — Ultrasound &amp; Doppler">٦ — الموجات فوق الصوتية ودوبلر</span></h2>
+<p class="lead" data-ar="طول موجة λ = c/f ودقة محورية تقريبية موسومة (عدد الدورات × λ)/2، ومعاوقة صوتية Z = ρc لوسطين ومعامل انعكاس شدة ((Z2−Z1)/(Z2+Z1))² عند سقوط عمودي، وتوهين أحادي وذهاباً وإياباً بمعامل dB/cm/MHz المدخل، وسرعة دوبلر v = fd·c/(2f·cosθ) من إزاحة تردد مدخلة وزاوية (تحذير صريح عند زاوية 80° فأكثر حيث ينهار التقدير). سرعة صوت ثابتة موسومة — الأنسجة الحقيقية متفاوتة." data-en="Wavelength λ = c/f and labelled approximate axial resolution (cycles × λ)/2; acoustic impedance Z = ρc for two media with intensity reflection coefficient ((Z2−Z1)/(Z2+Z1))² at normal incidence; one-way and round-trip attenuation from the entered dB/cm/MHz coefficient; and Doppler velocity v = fd·c/(2f·cosθ) from an entered frequency shift and angle (explicit warning at angles of 80° and above, where the estimate collapses). Labelled constant sound speed — real tissue varies.">λ ودقة موسومة وZ وانعكاس وتوهين ودوبلر بتحذير زاوية.</p>
+<div class="card">
+<div class="controls" id="ultrasoundCtl"></div>
+<div class="results" id="ultrasoundOut"></div>
+<div class="warnbox" role="status" id="ultrasoundWarn"></div>
+<canvas class="plot" id="ultrasoundCanvas" width="1100" height="520" role="img" aria-label="سرعة دوبلر مقابل الزاوية" data-ar-label="سرعة دوبلر المقدّرة مقابل زاوية الحزمة عند إزاحة التردد المدخلة" data-en-label="Estimated Doppler velocity versus beam angle at the entered frequency shift"></canvas>
+<p class="figcap" data-ar="سرعة مقدّرة مقابل زاوية دوبلر عند fd الحالي؛ تنفجر قرب 90° — النقطة عند زاويتك." data-en="Estimated velocity versus Doppler angle at the current fd; it explodes near 90° — dot at your angle.">سرعة دوبلر مقابل الزاوية.</p>
+</div>
+</section>
+
+<section id="defibrillator">
+<h2 ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 5 13h5l-1 9 8-11h-5l1-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-ar="٧ — مزيل الرجفان RC (فيزياء تعليمية)" data-en="7 — Defibrillator RC (educational physics)">٧ — مزيل الرجفان RC (فيزياء تعليمية)</span></h2>
+<p class="lead" data-ar="طاقة مخزنة ½CV²، وثابت زمني τ = RC مع مقاومة صدر مدخلة، وتيار ذروة V/R، وطاقة مُسلّمة عند زمن قطع بنموذج أسي مقطوع مبسط موسوم E(1−e^(−2t/τ)) وجهد متبقٍ V·e^(−t/τ) — انعكاس القطبية ثنائي الطور غير ممثّل طاقياً في هذا التبسيط. تحذير سلامة صريح: فيزياء تعليمية فقط — لا بناء ولا استخدام سريري ولا على أي إنسان." data-en="Stored energy ½CV²; time constant τ = RC with the entered chest resistance; peak current V/R; delivered energy at a truncation time from the labelled simplified truncated-exponential model E(1−e^(−2t/τ)) and residual voltage V·e^(−t/τ) — biphasic polarity reversal is not represented energetically in this simplification. Explicit safety warning: educational physics only — never build or use clinically or on any person.">طاقة ½CV² وτ وتيار ذروة وتفريغ أسي مقطوع موسوم — تعليمي فقط.</p>
+<div class="card">
+<div class="controls" id="defibrillatorCtl"></div>
+<div class="results" id="defibrillatorOut"></div>
+<div class="warnbox" role="status" id="defibrillatorWarn"></div>
+<canvas class="plot" id="defibrillatorCanvas" width="1100" height="520" role="img" aria-label="تفريغ مكثف أسي" data-ar-label="جهد المكثف مقابل الزمن أثناء التفريغ الأسي" data-en-label="Capacitor voltage versus time during exponential discharge"></canvas>
+<p class="figcap" data-ar="جهد التفريغ V·e^(−t/τ) مقابل الزمن؛ النقطة عند زمن القطع المدخل." data-en="Discharge voltage V·e^(−t/τ) versus time; dot at the entered truncation time.">جهد تفريغ أسي مقابل الزمن.</p>
+</div>
+</section>
+
+<section id="data">
+<h2 ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V9M9 19V5M14 19v-8M19 19V7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-ar="٨ — إشارة حيوية من CSV: قمم وDFT" data-en="8 — Biosignal CSV: peaks &amp; DFT">٨ — إشارة حيوية من CSV: قمم وDFT</span></h2>
+<p class="lead" data-ar="الصق أو ارفع CSV بعمودين time_s,value (حتى 2000 صف بيانات معلن، 10 نقاط صالحة على الأقل، زمن 0–86400 s وقيمة ±1000000 وخطوة زمنية دنيا معلنة 1 µs بين النقاط): كشف قمم بعتبة نسبية من مدى الإشارة ومسافة دنيا بين القمم (هضبة القمة المسطحة تُحسب قمة واحدة، وقمة نقطة البداية/النهاية تُحسب موسومة فقد تكون مقطوعة)، ومعدل قلب من فواصل القمم، وRMS ومتوسط ومدى، وتردد مهيمن بـDFT/Goertzel حقيقي على البيانات (يفترض عيّنات منتظمة موسوماً) وبقايا RMS بعد طرح الجيب المهيمن. تحقق صارم بلا ابتلاع صامت: الصفوف المرفوضة تُعدّ وتُعرض أرقامها وأسبابها، والصالحة تُحلّل. العيّنة للتجربة اصطناعية موسومة بصيغة موثقة وليست قياسات." data-en="Paste or upload a two-column CSV time_s,value (up to a declared 2000 data rows, at least 10 valid points, time 0–86400 s, value ±1000000, declared minimum time step 1 µs between points): peak detection with a relative threshold on the signal range and a minimum peak distance (a flat peak plateau counts as one peak; a start/end-point peak counts, labelled, as it may be truncated), heart rate from peak intervals, RMS, mean and range, dominant frequency by a real DFT/Goertzel over the data (labelled uniform-sampling assumption) and residual RMS after subtracting the dominant sinusoid. Strict validation with no silent swallowing: rejected rows are counted and shown with row numbers and reasons, and valid rows are analysed. The trial sample is labelled synthetic with a documented formula, not measurements.">تحليل إشارة CSV بتحقق صارم وعدّ مرفوضة؛ العيّنة اصطناعية موسومة.</p>
+<div class="card">
+<label for="csvText" data-ar="بيانات CSV (time_s,value)" data-en="CSV data (time_s,value)">بيانات CSV (time_s,value)</label>
+<textarea id="csvText" rows="8" dir="ltr" aria-invalid="false" aria-describedby="csvWarn" style="width:100%;margin:8px 0;background:rgba(56,225,255,.06);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font-family:ui-monospace,monospace"></textarea>
+<div class="controls">
+<label class="ctl"><span data-ar="عتبة قمم نسبية من المدى" data-en="Peak threshold, % of range">عتبة قمم نسبية من المدى</span><span class="row"><input type="number" id="thrPct" value="50" min="5" max="95" step="5" inputmode="decimal" aria-label="Peak threshold percent of range" data-ar-label="عتبة قمم نسبية من المدى (٪)" data-en-label="Peak threshold, percent of range"><span class="unit">%</span></span></label>
+<label class="ctl"><span data-ar="مسافة دنيا بين القمم" data-en="Minimum peak distance">مسافة دنيا بين القمم</span><span class="row"><input type="number" id="minDistS" value="0.3" min="0" max="5" step="0.05" inputmode="decimal" aria-label="Minimum peak distance seconds" data-ar-label="مسافة دنيا بين القمم (ثانية)" data-en-label="Minimum peak distance (seconds)"><span class="unit">s</span></span></label>
+</div>
+<div class="btnrow">
+<button type="button" class="act primary" id="csvRun" data-ar="تحليل CSV" data-en="Analyse CSV">تحليل CSV</button>
+<button type="button" class="act" id="csvSample" data-ar="عيّنة اصطناعية موسومة للتجربة" data-en="Labelled synthetic sample">عيّنة اصطناعية موسومة للتجربة</button>
+<input type="file" id="csvFile" accept=".csv,text/csv,text/plain" class="sr">
+<label class="act" for="csvFile" data-ar="رفع ملف CSV" data-en="Upload CSV file">رفع ملف CSV</label>
+</div>
+<div class="results" id="csvOut"></div>
+<div class="warnbox" role="status" id="csvWarn"></div>
+<canvas class="plot" id="csvCanvas" width="1100" height="520" role="img" aria-label="الإشارة الحيوية وقممها" data-ar-label="الإشارة الحيوية المدخلة وقممها المكشوفة" data-en-label="Entered biosignal and its detected peaks"></canvas>
+<p class="figcap" data-ar="الإشارة المدخلة موصولة بخط؛ النقاط الصفراء عند القمم المكشوفة." data-en="Entered signal joined by a line; yellow dots at detected peaks.">الإشارة وقممها المكشوفة.</p>
+<div class="tablewrap" id="csvTable"></div>
+</div>
+</section>
+
+<section id="theory">
+<h2 ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-ar="النظرية والمراجع وحدود النموذج" data-en="Theory, references &amp; model limits">النظرية والمراجع وحدود النموذج</span></h2>
+<div class="card">
+<p class="eq" dir="ltr">atten = Zin/(Zin+Ze) · G = 10^(dB/20) · Vcm,in = Vcm/10^(CMRR/20) · ENBW = (π/2)·B (single pole, fc=B) · vn = √(4kTR·ENBW) · SNR = 20·log10((Vsig·atten)/(vn·atten)) = 20·log10(Vsig/vn) (unified reference, Johnson only, labelled optimistic)</p>
+<p data-ar="شرح: مقسّم الجهد يوهّن الإشارة وضوضاء جونسون المصدرية بالنسبة نفسها، لذا تُحسب SNR بمرجع موحّد (كلتاهما بعد المقسّم أو قبلَه) ولا تُخلط إشارة موهّنة بضوضاء غير موهّنة. عرض النطاق المكافئ للضوضاء لقطب واحد ENBW=(π/2)fc مطبّق في الحساب وموسوم. لا نموذج سكة تغذية: جهد خرج عبثي يُحذَّر منه كتشبّع محتمل موسوم." data-en="Explanation: the divider attenuates the signal and the source Johnson noise by the same factor, so SNR uses a unified reference (both after the divider or both before it), never an attenuated signal against unattenuated noise. Single-pole equivalent noise bandwidth ENBW=(π/2)fc is applied in the calculation and labelled. No supply-rail model: absurd output voltage gets a labelled likely-saturation warning.">شرح معادلة المضخّم.</p>
+<p class="eq" dir="ltr">HR = 60000/mean(RR ms) · SDNN = sample std (n−1, labelled) · RMSSD = √(mean(ΔRR²)) · pNN50 = |ΔRR|&gt;50 ms share · QTcB = QT/√(mean RR) · QTcF = QT/∛(mean RR) (mean RR in s, labelled: not per-beat)</p>
+<p data-ar="شرح: QTc هنا محسوب من متوسط RR للقائمة كلها لا من RR السابقة لكل نبضة (موسوم)، ويُحذَّر عند QT≥متوسط RR لعدم الاتساق. قائمة RR سقفها المعلن 10000 فاصل وكل قيمة 200–3000 ms." data-en="Explanation: QTc here is computed from the mean RR of the whole list, not from each beat's preceding RR (labelled), with a warning when QT≥mean RR as inconsistent. The RR list has a declared cap of 10000 intervals, each 200–3000 ms.">شرح معادلة القلب.</p>
+<p class="eq" dir="ltr">R = (AC/DC)660/(AC/DC)940 · SpO2 ≈ 110 − 25R (empirical, labelled, clipped 70–100) · PI = (AC/DC)×100% · A = εcl · T = 10^(−A)</p>
+<p data-ar="شرح: نسبة النسب R تقارن النبض النسبي عند 660 و940 nm، وSpO2 خط معايرة تجريبي موسوم لا قياس سريري؛ عند AC940=0 تكون R غير معرّفة ويُحذَّر صراحة، ومؤشر تروية فوق 100٪ مستحيل فيزيائياً لإشارة شدة غير سالبة ويُحذَّر منه." data-en="Explanation: ratio of ratios R compares relative pulsation at 660 and 940 nm; SpO2 is a labelled empirical calibration line, not a clinical measurement. At AC940=0, R is undefined with an explicit warning, and a perfusion index above 100% is physically impossible for a non-negative intensity signal and is warned.">شرح: نسبة النسب R تقارن النبض النسبي عند 660 و940 nm، وSpO2 خط معايرة تجريبي موسوم لا قياس سريري؛ عند AC940=0 تكون R غير معرّفة ويُحذَّر صراحة، ومؤشر تروية فوق 100٪ مستحيل فيزيائياً لإشارة شدة غير سالبة ويُحذَّر منه..</p>
+<p class="eq" dir="ltr">MAP ≈ DBP + (SBP−DBP)/3 · CO = HR·SV · SVR = (MAP−CVP)/CO [Wood] ×80 = dyn·s·cm⁻⁵ · R_pois = 8µL/(πr⁴) · Q = ΔP/R · Re = ρvD/µ · τ = 4µQ/(πr³)</p>
+<p data-ar="شرح: MAP تقريب ثلثي موسوم، وSVR=(MAP−CVP)/CO لا تُعرَّف عند CVP≥MAP (تُعرض — مع تحذير وسبب إبطال). بوازوي يفترض تدفقاً طبقياً نيوتنياً صلب الجدار، ويُحذَّر عند Re&gt;2000." data-en="Explanation: MAP is a labelled one-third approximation, and SVR=(MAP−CVP)/CO is undefined when CVP≥MAP (shown as — with a warning and an invalidating reason). Poiseuille assumes laminar Newtonian rigid-wall flow, warned when Re&gt;2000.">شرح: MAP تقريب ثلثي موسوم، وSVR=(MAP−CVP)/CO لا تُعرَّف عند CVP≥MAP (تُعرض — مع تحذير وسبب إبطال). بوازوي يفترض تدفقاً طبقياً نيوتنياً صلب الجدار، ويُحذَّر عند Re&gt;2000..</p>
+<p class="eq" dir="ltr">VE = VT·RR · VA = (VT−VD)·RR · C = ΔV/ΔP · PAO2 ≈ FiO2(Patm−47) − PaCO2/RQ (simplified, labelled) · A–a = PAO2 − PaO2 · Qs/Qt ≈ (100−SaO2)/(100−SvO2) (saturation-only, labelled)</p>
+<p data-ar="شرح: التهوية السنخية تطرح الحيز الميت، ومعادلة الغاز السنخي مبسطة موسومة، وكسر التحويلة من التشبع فقط تقريب خشن موسوم. مطاوعة خارج نطاق معقول موسوم (فوق 200 mL/cmH2O مثلاً) تُحذَّر كقيمة عبثية محتملة." data-en="Explanation: alveolar ventilation subtracts dead space; the alveolar-gas equation is labelled simplified and the saturation-only shunt fraction is a labelled crude approximation. Compliance outside a labelled plausible range (above 200 mL/cmH2O, say) is warned as a likely absurd value.">شرح: التهوية السنخية تطرح الحيز الميت، ومعادلة الغاز السنخي مبسطة موسومة، وكسر التحويلة من التشبع فقط تقريب خشن موسوم. مطاوعة خارج نطاق معقول موسوم (فوق 200 mL/cmH2O مثلاً) تُحذَّر كقيمة عبثية محتملة..</p>
+<p class="eq" dir="ltr">λ = c/f · axial res ≈ (cycles·λ)/2 (labelled) · Z = ρc · R_I = ((Z2−Z1)/(Z2+Z1))² · atten = α·f·depth [dB] · v = fd·c/(2f·cosθ)</p>
+<p data-ar="شرح: انعكاس الشدة عند سقوط عمودي فقط على حدّ مستوٍ بين وسطين، وسرعة دوبلر تقسم على cosθ فتنهار قرب 90° (تحذير عند ≥70° وأشد عند ≥80°)." data-en="Explanation: intensity reflection is for normal incidence only on a planar boundary between two media, and Doppler velocity divides by cosθ so it collapses near 90° (warning at ≥70°, stronger at ≥80°).">شرح: انعكاس الشدة عند سقوط عمودي فقط على حدّ مستوٍ بين وسطين، وسرعة دوبلر تقسم على cosθ فتنهار قرب 90° (تحذير عند ≥70° وأشد عند ≥80°)..</p>
+<p class="eq" dir="ltr">E = ½CV² · τ = RC · Ipeak = V/R · E_del(t) = E(1−e^(−2t/τ)) · V(t) = V·e^(−t/τ) (truncated-exponential, labelled)</p>
+<p data-ar="شرح: طاقة مخزنة ½CV² وتفريغ أسي مقطوع مبسط موسوم؛ عند V=0 لا كسر مُسلّم معرّفاً (يُعرض —)، وطاقة أو تيار ذروة عبثيان يُحذَّر منهما كخارجين عن أي نطاق واقعي موسوم. فيزياء تعليمية فقط." data-en="Explanation: stored energy ½CV² with a labelled simplified truncated-exponential discharge; at V=0 no delivered fraction is defined (shown as —), and absurd energy or peak current is warned as outside any labelled realistic range. Educational physics only.">شرح: طاقة مخزنة ½CV² وتفريغ أسي مقطوع مبسط موسوم؛ عند V=0 لا كسر مُسلّم معرّفاً (يُعرض —)، وطاقة أو تيار ذروة عبثيان يُحذَّر منهما كخارجين عن أي نطاق واقعي موسوم. فيزياء تعليمية فقط..</p>
+<p class="eq" dir="ltr">CSV peaks: threshold = min + (thr%/100)·(max−min), local maxima above threshold, plateau = one peak, min-distance suppression · DFT/Goertzel: X[k]=Σ(x[j]−mean)·e^(−i2πkj/n), k=1..⌊n/2⌋ (Nyquist bin k=n/2 included for even n), amplitude = 2|X[k]|/n (Nyquist: |X[k]|/n), f_dom = k/(n·dt_avg) (labelled uniform sampling)</p>
+<p data-ar="شرح CSV: العتبة نسبية من مدى الإشارة، والهضبة المسطحة قمة واحدة، وقمة نقطة البداية/النهاية تُحسب موسومة فقد تكون مقطوعة. DFT يشمل حاوية نايكويست k=n/2 عند n زوجي بسعة |X|/n، ويُحذَّر عند سعة مهيمنة قريبة من الصفر. حدود معلنة: زمن 0–86400 s، قيمة ±1000000، خطوة زمنية دنيا 1 µs، حتى 2000 صف." data-en="CSV explanation: the threshold is relative to the signal range, a flat plateau is one peak, and a start/end-point peak counts, labelled, as it may be truncated. The DFT includes the Nyquist bin k=n/2 for even n with amplitude |X|/n, and warns when the dominant amplitude is near zero. Declared limits: time 0–86400 s, value ±1000000, minimum time step 1 µs, up to 2000 rows.">شرح معادلة CSV.</p>
+<p data-ar="معاملات العيّنة الاصطناعية الدقيقة (موسومة، ليست قياسات): CSV — ‏t من 0 إلى 10 s بخطوة 0.01 s ‏(1001 نقطة)، ‏v(t)=0.2+0.8·exp(−(φ−0.15)²/(2·0.03²))+0.05·sin(2π·0.25·t) حيث φ=t mod (5/6) s. وRR الاصطناعية 16 قيمة ms: 812 845 798 823 860 801 779 834 852 815 790 826 841 805 818 833." data-en="Exact synthetic-sample parameters (labelled, not measurements): CSV — t from 0 to 10 s in 0.01 s steps (1001 points), v(t)=0.2+0.8·exp(−(φ−0.15)²/(2·0.03²))+0.05·sin(2π·0.25·t) with φ=t mod (5/6) s. Synthetic RR is 16 values in ms: 812 845 798 823 860 801 779 834 852 815 790 826 841 805 818 833.">معاملات العيّنة الاصطناعية الدقيقة.</p>
+<ul>
+<li data-ar="حدود المضخّم: مقاومات حقيقية ثابتة بلا سعة قطب ولا استقطاب ولا حركة؛ ضوضاء جونسون من Ze فقط عند حرارة منتظمة وبعرض نطاق مكافئ ENBW=(π/2)B مطبّق وموسوم، وSNR بمرجع موحّد بعد المقسّم نفسه فهي حد أعلى متفائل موسوم؛ لا نموذج سكة تغذية فجهد الخرج العبثي تحذير تشبّع موسوم فقط. CMRR ثابت مع التردد في هذا النموذج، واستجابة القطب الواحد تبسيط موسوم." data-en="Amplifier limits: fixed purely resistive impedances with no electrode capacitance, polarisation or motion artefact; Johnson noise from Ze only at uniform temperature with equivalent noise bandwidth ENBW=(π/2)B applied and labelled, and SNR at a unified reference after the same divider, so it is a labelled optimistic upper bound; no supply-rail model, so absurd output voltage is only a labelled saturation warning. CMRR is frequency-independent in this model, and the single-pole response is a labelled simplification.">حدود المضخّم موثقة.</li>
+<li data-ar="حدود HRV/QTc: فواصل مدخلة كما هي بلا كشف نبضات شاذة أو تصحيح آثار؛ SDNN عيّني (n−1) موسوم ويختلف عن المجتمعي. Bazett يبالغ عند معدلات عالية ويقلل عند منخفضة تاريخياً، وFridericia أخف — كلاهما صيغة تصحيح تعليمية لا تشخيص، والقيم الطبيعية السريرية خارج نطاق هذا المختبر." data-en="HRV/QTc limits: intervals are taken as entered with no ectopic-beat detection or artefact correction; SDNN is the labelled sample (n−1) form and differs from the population form. Bazett historically overcorrects at high rates and undercorrects at low rates, Fridericia less so — both are educational correction formulas, not a diagnosis, and clinical reference ranges are outside this lab.">حدود HRV وQTc موثقة.</li>
+<li data-ar="حدود التأكسج: معايرة 110−25R خطية تجريبية موسومة تقريبية؛ الأجهزة الحقيقية معايرة تجريبياً على متطوعين وتتأثر بالتروية والحركة وصبغة الجلد وطلاء الأظافر وCOHb/MetHb — لا شيء منها هنا. Beer–Lambert لوسط متجانس غير مشتت؛ النسيج مشتت بقوة." data-en="Oximetry limits: the 110−25R calibration is a labelled approximate empirical line; real devices are empirically calibrated on volunteers and affected by perfusion, motion, skin pigmentation, nail polish and COHb/MetHb — none of that is here. Beer–Lambert assumes a homogeneous non-scattering medium; tissue scatters strongly.">حدود التأكسج موثقة.</li>
+<li data-ar="حدود ديناميكا الدم: MAP تقريب ثلثي موسوم يفترض شكل موجة نمطياً؛ SVR يفترض حالة مستقرة وCVP مدخلاً؛ بوازوي لتدفق طبقي ثابت نيوتني في أنبوب صلب مستقيم دائري — تحذير عند Re مرتفع حيث ينهار الافتراض الطبقي." data-en="Hemodynamics limits: MAP is a labelled one-third approximation assuming a typical waveform shape; SVR assumes steady state with the entered CVP; Poiseuille assumes steady laminar Newtonian flow in a straight rigid circular tube — warning at high Re where the laminar assumption collapses.">حدود ديناميكا الدم موثقة.</li>
+<li data-ar="حدود التنفس: معادلة الغاز السنخي مبسطة موسومة (PH2O=47 mmHg عند 37°م، RQ ثابت، حالة مستقرة)؛ فرق A–a يعتمد على PaO2 المدخل لا قياس. كسر التحويلة من التشبع فقط تقريب خشن موسوم يهمل الهيموغلوبين والذائب وافتراض تشبع شعيري 100٪." data-en="Respiratory limits: the alveolar-gas equation is labelled simplified (PH2O=47 mmHg at 37 °C, constant RQ, steady state); the A–a difference depends on the entered PaO2, not a measurement. The saturation-only shunt fraction is a labelled crude approximation ignoring hemoglobin, dissolved oxygen and assuming 100% end-capillary saturation.">حدود التنفس موثقة.</li>
+<li data-ar="حدود الموجات فوق الصوتية: سرعة صوت ثابتة مدخلة، انعكاس عمودي فقط بلا انكسار أو تشتت، توهين خطي مع التردد والعمق بمعامل مدخل، ودوبلر يفترض سرعة ثابتة وزاوية معروفة تماماً — خطأ الزاوية يتضخم كـ1/cosθ وتحذير صريح عند 80° فأكثر." data-en="Ultrasound limits: entered constant sound speed, normal-incidence reflection only with no refraction or scattering, attenuation linear in frequency and depth with the entered coefficient, and Doppler assuming constant velocity and exactly known angle — angle error amplifies as 1/cosθ with an explicit warning at 80° and above.">حدود الموجات فوق الصوتية موثقة.</li>
+<li data-ar="حدود RC: مكثف ومقاومة مثاليان بلا محاثة ولا مقاومة داخلية ولا تغير مقاومة صدر أثناء الصدمة؛ النموذج الأسي المقطوع يمثل طاقة التفريغ فقط ولا يمثل شكل الموجة ثنائية الطور الحقيقي ولا أي بروتوكول سريري. تعليمي فقط." data-en="RC limits: ideal capacitor and resistor with no inductance, internal resistance or changing chest resistance during a shock; the truncated-exponential model represents discharge energy only, not a real biphasic waveform shape or any clinical protocol. Educational only.">حدود RC موثقة.</li>
+<li data-ar="حدود CSV: كشف قمم بعتبة ومسافة دنيا بسيط موسوم — ضوضاء أو خط أساس منزلق قد يخلق قمماً زائفة أو يخفي حقيقية؛ DFT يفترض عيّنات منتظمة (تحذير عند عدم انتظام) وإشارة دورية ضمن النافذة، والتردد المهيمن دقته 1/المدة. العيّنة الاصطناعية للتجربة فقط." data-en="CSV limits: threshold-plus-minimum-distance peak detection is a labelled simple method — noise or a drifting baseline can create false peaks or hide real ones; DFT assumes uniform sampling (warning when irregular) and a signal periodic within the window, with dominant-frequency resolution 1/duration. The synthetic sample is for trial only.">حدود CSV موثقة.</li>
+</ul>
+<p data-ar="المراجع: Webster, Medical Instrumentation: Application and Design؛ Bronzino &amp; Peterson, Biomedical Engineering Fundamentals؛ Guyton &amp; Hall, Textbook of Medical Physiology؛ Bazett 1920؛ Fridericia 1920؛ Poiseuille؛ Beer–Lambert؛ AAMI/IEC كمرجع عام بلا ادعاء مطابقة. التفاصيل في docs/REFERENCES.md بالمستودع." data-en="References: Webster, Medical Instrumentation: Application and Design; Bronzino &amp; Peterson, Biomedical Engineering Fundamentals; Guyton &amp; Hall, Textbook of Medical Physiology; Bazett 1920; Fridericia 1920; Poiseuille; Beer–Lambert; AAMI/IEC as general references with no conformity claimed. Details in docs/REFERENCES.md in the repository.">المراجع في docs/REFERENCES.md.</p>
+</div>
+</section>
+</main>
+<footer>
+<div class="card">
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</strong> · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 23</p>
+<p><a href="https://murtaza-omr.github.io/lab-biomedical-bioinstrumentation/" data-ar="المعاينة الحية" data-en="Live preview">المعاينة الحية</a> · <a href="https://github.com/Murtaza-omr/lab-biomedical-bioinstrumentation" data-ar="المستودع" data-en="Repository">المستودع</a> · <a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+<p><span data-ar="للتواصل:" data-en="Contact:">للتواصل:</span> <a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> · <a href="tel:+17633422732" dir="ltr">+17633422732</a> · <a href="tel:+447576061496" dir="ltr">+447576061496</a></p>
+</div>
+</footer>
+</div>
+
+<button type="button" id="sabBtn" aria-label="صابونة AI" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI">
+<div id="sabHead"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button type="button" id="sabClose" aria-label="إغلاق">×</button></div>
+<div id="sabMsgs" aria-live="polite"></div>
+<div id="sabQuick"></div>
+<form id="sabForm"><input id="sabInput" type="text" autocomplete="off" maxlength="500" dir="auto" aria-label="سؤالك"><button type="submit" class="act primary" id="sabSend" data-ar="إرسال" data-en="Send">إرسال</button></form>
+</div>
+
+<script>"use strict";
+const $=id=>document.getElementById(id);
+let lang="ar";
+const KB=1.380649e-23;
+const T={
+ ar:{invalid:"قيمة خارج الحدود أو غير رقمية صُححت إلى الحد المسموح أو القيمة الافتراضية",thinking:"صابونة تفكر…",unavail:"خدمة صابونة العامة غير متاحة الآن — أسئلة المختبر وبياناتك الحية أجيب عنها محلياً، جرّب سؤالاً عن معدل القلب عندك أو SpO2 عندك أو النتاج القلبي عندك.",
+ hello:"أهلاً! أنا صابونة AI. اسألني عن بياناتك الحية في المختبر: مضخّم الإشارة وضوضاء جونسون، معدل القلب وSDNN وQTc، SpO2 التجريبية ومؤشر التروية، MAP والنتاج القلبي، التهوية السنخية وPAO2، سرعة دوبلر، طاقة RC التعليمية، أو قمم إشارة CSV وترددها المهيمن. تعليمي فقط — لا تشخيص طبي.",
+ q1:"كم معدل القلب وSDNN عندي؟",q2:"كم SpO2 ومؤشر التروية عندي؟",q3:"كم MAP والنتاج القلبي عندي؟",q4:"كيف أستخدم المختبر؟",
+ attenBad:"توهين مقسّم الجهد كبير (>10٪ فقد): مقاومة القطب قريبة من مقاومة الدخل أو أكبر — الإشارة تضعف قبل التضخيم.",
+ cmBig:"خطأ النمط المشترك المكافئ للدخل قريب من إشارة ECG أو أكبر منها: ارفع CMRR أو خفّض Vcm.",
+ snrLow:"SNR منخفض (<20 dB) بضوضاء جونسون فقط — الواقع أسوأ مع ضوضاء المضخّم والتداخل غير المشمولة.",
+ rrSynth:"هذه قائمة RR اصطناعية موسومة للتجربة فقط — ليست بيانات قلب حقيقية. استبدلها بفواصلك.",
+ rrUser:"قائمة RR من إدخالك — حُلّلت كما هي بلا تصحيح آثار.",
+ rrFew:"يلزم 3 فواصل RR صالحة على الأقل لحساب HRV.",
+ qtcWarn:"QTc صيغة تصحيح تعليمية موسومة (Bazett/Fridericia) — ليست تشخيصاً ولا تقييماً سريرياً؛ Bazett يبالغ عند المعدلات العالية.",
+ spo2Clip:"SpO2 الخام بالمعايرة التجريبية خارج 70–100٪ فقُصّت إلى الحد وموسومة — المعايرة لا تصلح هنا.",
+ spo2Emp:"معايرة SpO2 تجريبية تعليمية موسومة (110−25R) — ليست قياساً سريرياً ولا بديلاً عن جهاز معاير.",
+ piLow:"مؤشر التروية منخفض (<0.3٪ عند 940 nm): إشارة نبض ضعيفة في هذا النموذج، ونسبة R غير موثوقة عملياً.",
+ sbpBad:"SBP ≤ DBP: ضغطا الدم غير متسقين — MAP وضغط النبض وSVR غير معرّفة وتُعرض —.",
+ reHigh:"عدد رينولدز مرتفع (>2000): افتراض التدفق الطبقي لبوازوي ينهار — الأرقام وصفية فقط.",
+ shearNote:"إجهاد القص الجداري لنموذج نيوتني صلب موسوم — القيم الفسيولوجية الحقيقية تختلف بالنبض والمرونة.",
+ vtBad:"VT ≤ VD: التهوية السنخية صفر أو سالبة في هذا النموذج — راجع حجم المد والحيز الميت.",
+ fevBad:"FEV1 > FVC: حجما التنفس غير متسقين — النسبة غير معرّفة وتُعرض —.",
+ aaNeg:"فرق A–a سالب: PAO2 المحسوبة أقل من PaO2 المدخلة — المدخلات غير متسقة في هذا النموذج المبسط.",
+ shuntBad:"كسر التحويلة التقريبي غير معرّف (SaO2≥100 أو SvO2≥SaO2) ويُعرض —.",
+ angleBad:"زاوية دوبلر ≥80°: تقدير السرعة ينهار (قسمة على cosθ قرب الصفر) — لا تعتمد الرقم.",
+ angleWarn:"زاوية دوبلر كبيرة (≥70°): خطأ زاوية صغير يتضخم بقوة في السرعة المقدّرة.",
+ defibSafe:"تحذير سلامة: فيزياء RC تعليمية فقط — لا بناء ولا استخدام سريري ولا على أي إنسان أبداً.",
+ csvSynth:"هذه عيّنة إشارة اصطناعية موسومة للتجربة فقط — ليست قياسات حقيقية.",
+ csvOk:"حُلّلت إشارة CSV بنجاح: قمم ومعدل قلب وتردد مهيمن بـDFT.",
+ csvStale:"عدّلتَ بيانات CSV بعد التحليل — النتيجة المعروضة قديمة، أعد التحليل.",
+ csvNoPeaks:"قمم مكشوفة أقل من اثنتين: معدل القلب من القمم غير معرّف — جرّب خفض العتبة أو المسافة الدنيا.",
+ csvNonuniform:"عيّنات زمنية غير منتظمة (انحراف dt كبير): DFT يفترض انتظاماً موسوماً — التردد المهيمن تقريبي.",
+ satWarn:"جهد خرج المضخّم عبثي الارتفاع: تشبّع محتمل — لا نموذج سكة تغذية في هذا المختبر (موسوم)، فالرقم خطي نظري فقط.",
+ rrCap:"قائمة RR تتجاوز السقف المعلن 10000 فاصل — رُفضت كلها صراحة ولم تُحسب. قلّصها إلى 10000 أو أقل.",
+ qtRrBad:"QT أكبر من أو يساوي متوسط RR: مدخلان غير متسقين (QT لا يتجاوز دورة القلب) — QTc موسوم غير موثوق هنا.",
+ qtClip:"قيمة QT المدخلة خارج 100–800 ms فقُصّت إلى الحد — QTc محسوب بالقيمة المقصوصة.",
+ rUndef:"نسبة النسب R غير معرّفة: AC عند 940 nm صفر (أو متناهٍ) فلا نبض مرجعي — SpO2 غير معرّفة وتُعرض —. ارفع AC940 فوق الصفر.",
+ piImpossible:"مؤشر تروية فوق 100٪ مستحيل فيزيائياً (AC أكبر من DC لإشارة شدة غير سالبة) — راجع AC/DC.",
+ svrBad:"CVP أكبر من أو يساوي MAP: SVR سالبة أو صفرية غير فيزيائية — غير معرّفة وتُعرض —. راجع CVP وضغطي الدم.",
+ complAbsurd:"مطاوعة رئة خارج نطاق معقول موسوم (فوق 200 أو تحت 5 mL/cmH2O): قيمة عبثية محتملة — راجع ΔV وΔP.",
+ rcAbsurd:"طاقة مخزنة أو تيار ذروة RC خارج أي نطاق واقعي موسوم (طاقة فوق 1000 J أو تيار فوق 200 A): أرقام فيزيائية نظرية فقط — تعليمي، لا بناء ولا استخدام.",
+ csvThrClip:"عتبة قمم CSV المدخلة خارج 5–95٪ فقُصّت إلى الحد المعلن — التحليل بالقيمة المقصوصة المصدَّرة.",
+ csvDistClip:"مسافة قمم CSV الدنيا المدخلة خارج 0–5 s فقُصّت إلى الحد المعلن — التحليل بالقيمة المقصوصة المصدَّرة.",
+ csvDomZero:"سعة الجيب المهيمن في DFT قريبة من الصفر: لا مكوّن دوري يُذكر عند التردد المبلّغ — لا تعتمد التردد المهيمن.",
+ csvEndpoint:"قمة أو هضبة قمة عند نقطة بداية أو نهاية الإشارة (endpoint peak): تُحسب موسومة لكنها قد تكون مقطوعة خارج النافذة.",
+ csvNonfinite:"مقاييس CSV غير منتهية داخلياً (خطوات زمنية متناهية الصغر مثلاً) — النتيجة غير صالحة ولا تُعتمد."},
+ en:{invalid:"Out-of-range or non-numeric value corrected to the allowed limit or the default value",thinking:"Sabouna is thinking…",unavail:"Sabouna's general service is unavailable right now — lab and live-data questions are answered locally; try asking about your heart rate, your SpO2 or your cardiac output.",
+ hello:"Hi! I am Sabouna AI. Ask me about your live lab data: amplifier and Johnson noise, heart rate, SDNN and QTc, empirical SpO2 and perfusion index, MAP and cardiac output, alveolar ventilation and PAO2, Doppler velocity, educational RC energy, or biosignal CSV peaks and dominant frequency. Educational only — no medical diagnosis.",
+ q1:"What are my heart rate and SDNN?",q2:"What are my SpO2 and perfusion index?",q3:"What are my MAP and cardiac output?",q4:"How do I use this lab?",
+ attenBad:"Voltage-divider attenuation is large (>10% loss): electrode impedance is comparable to or larger than input impedance — the signal weakens before amplification.",
+ cmBig:"Input-referred common-mode error is comparable to or larger than the ECG signal: raise CMRR or lower Vcm.",
+ snrLow:"SNR is low (<20 dB) with Johnson noise only — reality is worse with amplifier and interference noise, not included.",
+ rrSynth:"This RR list is a labelled synthetic sample for trial only — not real heart data. Replace it with your intervals.",
+ rrUser:"RR list from your input — analysed as entered with no artefact correction.",
+ rrFew:"At least 3 valid RR intervals are required for HRV.",
+ qtcWarn:"QTc is a labelled educational correction formula (Bazett/Fridericia) — not a diagnosis or clinical assessment; Bazett overcorrects at high rates.",
+ spo2Clip:"Raw empirical-calibration SpO2 is outside 70–100%, so it is clipped to the limit and labelled — the calibration does not apply here.",
+ spo2Emp:"SpO2 calibration is labelled empirical and educational (110−25R) — not a clinical measurement and no substitute for a calibrated device.",
+ piLow:"Perfusion index is low (<0.3% at 940 nm): weak pulse signal in this model, and ratio R is unreliable in practice.",
+ sbpBad:"SBP ≤ DBP: blood pressures are inconsistent — MAP, pulse pressure and SVR are undefined and shown as —.",
+ reHigh:"Reynolds number is high (>2000): the laminar-flow assumption of Poiseuille collapses — numbers are descriptive only.",
+ shearNote:"Wall shear stress is for the labelled Newtonian rigid model — real physiological values differ with pulsatility and compliance.",
+ vtBad:"VT ≤ VD: alveolar ventilation is zero or negative in this model — check tidal volume and dead space.",
+ fevBad:"FEV1 > FVC: respiratory volumes are inconsistent — the ratio is undefined and shown as —.",
+ aaNeg:"A–a difference is negative: computed PAO2 is below the entered PaO2 — inputs are inconsistent in this simplified model.",
+ shuntBad:"Approximate shunt fraction is undefined (SaO2≥100 or SvO2≥SaO2) and shown as —.",
+ angleBad:"Doppler angle ≥80°: velocity estimate collapses (division by cosθ near zero) — do not rely on the number.",
+ angleWarn:"Doppler angle is large (≥70°): a small angle error amplifies strongly in the estimated velocity.",
+ defibSafe:"Safety warning: educational RC physics only — never build or use clinically or on any person.",
+ csvSynth:"This is a labelled synthetic biosignal sample for trial only — not real measurements.",
+ csvOk:"Biosignal CSV analysed: peaks, heart rate and DFT dominant frequency.",
+ csvStale:"You edited the CSV data after analysis — shown result is stale, re-analyse.",
+ csvNoPeaks:"Fewer than two peaks detected: peak heart rate is undefined — try lowering the threshold or minimum distance.",
+ csvNonuniform:"Non-uniform time samples (large dt spread): DFT assumes labelled uniform sampling — dominant frequency is approximate.",
+ satWarn:"Amplifier output voltage is absurdly high: likely saturation — this lab has no supply-rail model (labelled), so the number is linear-theory only.",
+ rrCap:"RR list exceeds the declared cap of 10000 intervals — the whole list is explicitly rejected and not computed. Trim it to 10000 or fewer.",
+ qtRrBad:"QT is greater than or equal to mean RR: inconsistent inputs (QT cannot exceed the cardiac cycle) — labelled QTc is unreliable here.",
+ qtClip:"Entered QT is outside 100–800 ms and was clipped to the limit — QTc uses the clipped value.",
+ rUndef:"Ratio of ratios R is undefined: AC at 940 nm is zero (or vanishing), so there is no reference pulse — SpO2 is undefined and shown as —. Raise AC940 above zero.",
+ piImpossible:"Perfusion index above 100% is physically impossible (AC larger than DC for a non-negative intensity signal) — check AC/DC.",
+ svrBad:"CVP is greater than or equal to MAP: negative or zero SVR is non-physical — undefined and shown as —. Check CVP and blood pressures.",
+ complAbsurd:"Lung compliance is outside a labelled plausible range (above 200 or below 5 mL/cmH2O): likely absurd value — check ΔV and ΔP.",
+ rcAbsurd:"Stored RC energy or peak current is outside any labelled realistic range (energy above 1000 J or current above 200 A): theoretical physics numbers only — educational, never build or use.",
+ csvThrClip:"Entered CSV peak threshold is outside 5–95% and was clipped to the declared limit — analysis uses the clipped, exported value.",
+ csvDistClip:"Entered CSV minimum peak distance is outside 0–5 s and was clipped to the declared limit — analysis uses the clipped, exported value.",
+ csvDomZero:"DFT dominant sinusoid amplitude is near zero: no meaningful periodic component at the reported frequency — do not rely on the dominant frequency.",
+ csvEndpoint:"A peak or peak plateau sits at the signal start or end point (endpoint peak): counted and labelled, but it may be truncated outside the window.",
+ csvNonfinite:"CSV metrics are internally non-finite (e.g. vanishingly small time steps) — the result is invalid and must not be relied on."}
+};
+const CTL={
+ amplifier:[["ze_kohm","مقاومة قطب Ze","Electrode impedance Ze","kΩ",10,0.1,1000,0.5],
+  ["zin_mohm","مقاومة دخل Zin","Input impedance Zin","MΩ",10,0.01,1000,0.5],
+  ["gain_db","كسب المضخّم","Amplifier gain","dB",60,0,120,1],
+  ["cmrr_db","رفض نمط مشترك CMRR","Common-mode rejection CMRR","dB",100,40,140,1],
+  ["vcm_mv","جهد نمط مشترك Vcm","Common-mode voltage Vcm","mV",100,0,5000,5],
+  ["temp_c","حرارة المقاومة","Resistor temperature","°C",37,-20,80,1],
+  ["bw_hz","عرض نطاق B","Bandwidth B","Hz",150,0.1,100000,5],
+  ["ecg_uv","سعة إشارة ECG","ECG signal amplitude","µV",1000,1,100000,50]],
+ hrv:[["qt_ms","فاصل QT","QT interval","ms",400,100,800,5]],
+ oximetry:[["ac_red","AC عند 660 nm","AC at 660 nm","a.u.",0.8,0,1000,0.05],
+  ["dc_red","DC عند 660 nm","DC at 660 nm","a.u.",100,0.01,1000000,1],
+  ["ac_ir","AC عند 940 nm","AC at 940 nm","a.u.",1.6,0,1000,0.05],
+  ["dc_ir","DC عند 940 nm","DC at 940 nm","a.u.",100,0.01,1000000,1],
+  ["eps_beer","معامل امتصاص ε","Absorptivity ε","L/(mmol·cm)",1,0,100,0.05],
+  ["conc_mmol","تركيز c","Concentration c","mmol/L",0.15,0,10,0.01],
+  ["path_cm","طول مسار l","Path length l","cm",1,0.01,10,0.1]],
+ hemodynamics:[["sbp_mmhg","ضغط انقباضي SBP","Systolic pressure SBP","mmHg",120,40,300,1],
+  ["dbp_mmhg","ضغط انبساطي DBP","Diastolic pressure DBP","mmHg",80,20,200,1],
+  ["cvp_mmhg","ضغط وريدي مركزي CVP","Central venous pressure CVP","mmHg",5,0,30,0.5],
+  ["hr_bpm","معدل قلب HR","Heart rate HR","bpm",70,20,220,1],
+  ["sv_ml","حجم ضربة SV","Stroke volume SV","mL",70,5,250,1],
+  ["vessel_r_mm","نصف قطر وعاء r","Vessel radius r","mm",1.5,0.05,30,0.1],
+  ["vessel_l_cm","طول وعاء L","Vessel length L","cm",10,0.1,200,0.5],
+  ["visc_mpas","لزوجة دم µ","Blood viscosity µ","mPa·s",3.5,0.5,20,0.1],
+  ["dp_mmhg","فرق ضغط وعاء ΔP","Vessel pressure drop ΔP","mmHg",1,0,200,0.1],
+  ["rho_blood","كثافة دم ρ","Blood density ρ","kg/m³",1060,800,1200,5]],
+ respiratory:[["vt_ml","حجم مد VT","Tidal volume VT","mL",500,50,2000,10],
+  ["rr_bpm","معدل تنفس RR","Respiratory rate RR","/min",12,2,60,1],
+  ["vd_ml","حيز ميت VD","Dead space VD","mL",150,0,1000,10],
+  ["fev1_l","حجم زفيري قسري FEV1","Forced expiratory volume FEV1","L",3,0.1,8,0.05],
+  ["fvc_l","سعة حيوية قسرية FVC","Forced vital capacity FVC","L",3.8,0.1,10,0.05],
+  ["dv_ml","تغير حجم ΔV للمطاوعة","Volume change ΔV for compliance","mL",500,10,2000,10],
+  ["dp_cmh2o","تغير ضغط ΔP للمطاوعة","Pressure change ΔP for compliance","cmH2O",5,0.1,50,0.5],
+  ["fio2_pct","كسر أكسجين مستنشق FiO2","Inspired oxygen fraction FiO2","%",21,5,100,1],
+  ["patm_mmhg","ضغط جوي Patm","Atmospheric pressure Patm","mmHg",760,200,900,5],
+  ["paco2_mmhg","ضغط CO2 شرياني PaCO2","Arterial CO2 pressure PaCO2","mmHg",40,5,150,1],
+  ["rq","حاصل تنفسي RQ","Respiratory quotient RQ","—",0.8,0.5,1.5,0.05],
+  ["pao2_mmhg","ضغط O2 شرياني PaO2","Arterial O2 pressure PaO2","mmHg",95,10,700,1],
+  ["sao2_pct","تشبع شرياني SaO2","Arterial saturation SaO2","%",97,50,100,0.5],
+  ["svo2_pct","تشبع وريدي SvO2","Venous saturation SvO2","%",75,10,99,0.5]],
+ ultrasound:[["f_mhz","تردد محوّل f","Transducer frequency f","MHz",5,0.5,20,0.25],
+  ["c_tissue","سرعة صوت في النسيج c","Sound speed in tissue c","m/s",1540,1000,2000,10],
+  ["cycles","دورات في النبضة","Cycles per pulse","—",3,1,20,0.5],
+  ["rho1","كثافة وسط 1 ρ1","Medium 1 density ρ1","kg/m³",1000,500,2000,10],
+  ["c1_ms","سرعة صوت وسط 1 c1","Medium 1 sound speed c1","m/s",1480,1000,2000,10],
+  ["rho2","كثافة وسط 2 ρ2","Medium 2 density ρ2","kg/m³",1060,500,2000,10],
+  ["c2_ms","سرعة صوت وسط 2 c2","Medium 2 sound speed c2","m/s",1540,1000,2000,10],
+  ["alpha_db","معامل توهين α","Attenuation coefficient α","dB/cm/MHz",0.5,0,5,0.05],
+  ["depth_cm","عمق هدف","Target depth","cm",10,0,30,0.5],
+  ["fd_hz","إزاحة دوبلر fd","Doppler shift fd","Hz",1623,0,50000,10],
+  ["angle_deg","زاوية دوبلر θ","Doppler angle θ","°",60,0,89.9,1]],
+ defibrillator:[["cap_uf","سعة مكثف C","Capacitance C","µF",100,1,1000,5],
+  ["v_charge","جهد شحن V","Charge voltage V","V",2000,0,10000,50],
+  ["r_chest","مقاومة صدر R","Chest resistance R","Ω",50,5,500,1],
+  ["t_trunc_ms","زمن قطع t","Truncation time t","ms",10,0.1,100,0.5]]
+};
+let R={},csvRes=null,csvSynthetic=false,csvResultSynthetic=false,csvDirty=false,csvSampleText=null,csvAnalysedText=null,csvError=null,csvErrorKind=null,csvRejectedOnError=[],csvRejectedCountOnError=null,csvWholeRejection=null;
+const RR_SAMPLE="812 845 798 823 860 801 779 834 852 815 790 826 841 805 818 833";
+function fmt(x,d){if(x===null||x===undefined||!isFinite(x))return "—";if(x!==0&&(Math.abs(x)>=1e6||Math.abs(x)<0.01))return x.toExponential(3);return x.toFixed(d===undefined?2:d);}
+function escHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function fmtPct(x){if(x===null||x===undefined||!isFinite(x))return "—";const a=Math.abs(x);
+ if(a!==0&&a<0.01)return x.toExponential(2)+" %";
+ if(a>99&&a<100){const d=Math.min(6,Math.max(3,Math.ceil(-Math.log10(100-a))+2));return x.toFixed(d)+" %";}
+ if(a>=0.09&&a<0.1)return x.toFixed(5)+" %";
+ if(a<0.1)return x.toFixed(3)+" %";if(a<10)return x.toFixed(2)+" %";return x.toFixed(1)+" %";}
+function fmtU(x,d,unit){const v=fmt(x,d);return v==="—"?"—":v+" "+unit;}
+function minMaxOf(arr){let lo=Infinity,hi=-Infinity;for(let k=0;k<arr.length;k++){const v=arr[k];if(v<lo)lo=v;if(v>hi)hi=v;}return[lo,hi];}
+function buildCtl(key,host){host.innerHTML=CTL[key].map(c=>{const uAr=c[3]==="a.u."?"و.ق.":c[3];
+ return '<label class="ctl"><span data-ar="'+c[1]+'" data-en="'+c[2]+'">'+c[1]+'</span><span class="row"><input type="number" id="in_'+c[0]+'" value="'+c[4]+'" min="'+c[5]+'" max="'+c[6]+'" step="'+c[7]+'" inputmode="decimal" aria-label="'+c[2]+" ("+c[3]+')" data-ar-label="'+c[1]+" ("+uAr+')" data-en-label="'+c[2]+" ("+c[3]+')"><span class="unit" data-ar="'+uAr+'" data-en="'+c[3]+'">'+uAr+'</span></span></label>';}).join("");
+ CTL[key].forEach(c=>{$("in_"+c[0]).addEventListener("input",compute);});}
+function val(id){const c=Object.values(CTL).flat().find(x=>x[0]===id);let v=parseFloat($("in_"+id).value);const bad0=!isFinite(v)||v<c[5]||v>c[6];$("in_"+id).setAttribute("aria-invalid",bad0?"true":"false");
+ if(!isFinite(v))return{v:c[4],bad:true};if(v<c[5])return{v:c[5],bad:true};if(v>c[6])return{v:c[6],bad:true};return{v:v,bad:false};}
+function table(rows){return '<div class="tablewrap"><table><tbody>'+rows.map(r=>'<tr><th scope="row" data-ar="'+r[0]+'" data-en="'+r[1]+'">'+(lang==="ar"?r[0]:r[1])+'</th><td class="v">'+r[2]+'</td></tr>').join("")+"</tbody></table></div>";}
+function warns(host,list){const h=list.map(w=>'<div class="warn '+(w[1]||"")+'">'+escHtml(w[0])+"</div>").join("");if(host._h!==h){host._h=h;host.innerHTML=h;}}
+function fmtClock(ts){return new Date(ts).toLocaleTimeString(lang==="ar"?"ar-IQ":"en-US");}
+function logEv(ar,en){const li=document.createElement("li");li.dataset.ar=ar;li.dataset.en=en;li.dataset.ts=String(Date.now());
+ li.innerHTML="<b>"+escHtml(fmtClock(+li.dataset.ts))+"</b> "+escHtml(lang==="ar"?ar:en);
+ const ul=$("eventLog");ul.prepend(li);while(ul.children.length>12)ul.lastChild.remove();}
+function plot(id,series,xmin,xmax,ymin,ymax,xlab,ylab,point,hline,legend,points,samples){
+ const cv=$(id),ctx=cv.getContext("2d");
+ const cssW=cv.clientWidth||1100,cssH=Math.max(220,Math.round(cssW*0.47)),dpr=Math.min(window.devicePixelRatio||1,2);
+ if(cv.width!==Math.round(cssW*dpr)||cv.height!==Math.round(cssH*dpr)){cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const W=cssW,H=cssH;ctx.clearRect(0,0,W,H);
+ if(!(xmax>xmin))xmax=xmin+1;if(!(ymax>ymin))ymax=ymin+1;
+ const fmtAxis=v=>{if(!isFinite(v))return "—";if(v!==0&&(Math.abs(v)>=10000||Math.abs(v)<0.001))return v.toExponential(1);
+  const d=(ymax-ymin)>=100?0:(ymax-ymin)>=10?1:(ymax-ymin)>=1?2:(ymax-ymin)>=0.1?3:4;return v.toFixed(d);};
+ let yLabMax=0;for(let i2=0;i2<=4;i2++)yLabMax=Math.max(yLabMax,fmtAxis(ymin+(ymax-ymin)*i2/4).length);
+ const L=Math.max(72,Math.min(136,yLabMax*7+34)),Rm=14,Tp=26,B=44;
+ ctx.strokeStyle="rgba(56,225,255,.35)";ctx.fillStyle="#9db8d8";ctx.font="12px system-ui";
+ ctx.beginPath();ctx.moveTo(L,Tp);ctx.lineTo(L,H-B);ctx.lineTo(W-Rm,H-B);ctx.stroke();
+ ctx.textAlign="center";ctx.fillText(xlab,W/2,H-10);
+ ctx.save();ctx.translate(14,H/2);ctx.rotate(-Math.PI/2);ctx.textAlign="center";ctx.fillText(ylab,0,0);ctx.restore();
+ ctx.textAlign="left";
+ const X=x=>L+(x-xmin)/(xmax-xmin)*(W-L-Rm),Y=y=>H-B-(y-ymin)/(ymax-ymin)*(H-B-Tp);
+ const dec=r=>r>=100?0:r>=10?1:r>=1?2:r>=0.1?3:4;
+ const fmtX=v=>{if(!isFinite(v))return "—";if(v!==0&&(Math.abs(v)>=100000||Math.abs(v)<0.001))return v.toExponential(1);return v.toFixed(dec(xmax-xmin));};
+ ctx.font="11px system-ui";
+ for(let i=0;i<=4;i++){const xv=xmin+(xmax-xmin)*i/4,yv=ymin+(ymax-ymin)*i/4;
+  ctx.textAlign=i===0?"left":i===4?"right":"center";
+  ctx.fillText(fmtX(xv),i===0?L:i===4?W-Rm:X(xv),H-B+16);
+  ctx.textAlign="left";ctx.fillText(fmtAxis(yv),22,Y(yv)+4);}
+ if(hline!==undefined&&hline!==null&&hline>=ymin&&hline<=ymax){ctx.strokeStyle="#ffd166";ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(X(xmin),Y(hline));ctx.lineTo(X(xmax),Y(hline));ctx.stroke();ctx.setLineDash([]);}
+ series.forEach(s=>{ctx.strokeStyle=s.c;ctx.lineWidth=2.5;ctx.beginPath();
+  const xsArr=Array.isArray(samples)?samples:null,NS=xsArr?xsArr.length-1:(samples||240);
+  // segment clipping: a curve leaving the box is interpolated to the exact edge, never cut mid-air
+  let prev=null,pen=false;
+  const clipSeg=(x0,y0,x1,y1)=>{
+   let t0=0,t1=1;const dx=x1-x0,dy=y1-y0;
+   const edges=[[-dx,x0-xmin],[dx,xmax-x0],[-dy,y0-ymin],[dy,ymax-y0]];
+   for(const[pp,qq]of edges){if(pp===0){if(qq<0)return null;}
+    else{const tt=qq/pp;if(pp<0){if(tt>t1)return null;if(tt>t0)t0=tt;}
+     else{if(tt<t0)return null;if(tt<t1)t1=tt;}}}
+   return[x0+dx*t0,y0+dy*t0,x0+dx*t1,y0+dy*t1];};
+  for(let i=0;i<=NS;i++){const x=xsArr?xsArr[i]:xmin+(xmax-xmin)*i/NS;const y=s.f(x);
+   const cur=isFinite(y)?[x,y]:null;
+   if(prev&&cur){const seg=clipSeg(prev[0],prev[1],cur[0],cur[1]);
+    if(seg){if(!pen){ctx.moveTo(X(seg[0]),Y(seg[1]));pen=true;}
+     else ctx.lineTo(X(seg[0]),Y(seg[1]));
+     ctx.lineTo(X(seg[2]),Y(seg[3]));
+     if(seg[2]!==cur[0]||seg[3]!==cur[1])pen=false;}
+    else pen=false;}
+   else if(cur&&cur[0]>=xmin&&cur[0]<=xmax&&cur[1]>=ymin&&cur[1]<=ymax){
+    ctx.moveTo(X(cur[0]),Y(cur[1]));pen=true;}
+   else pen=false;
+   prev=cur;}
+  ctx.stroke();});
+ if(points)points.forEach(p=>{if(p[0]<xmin||p[0]>xmax||p[1]<ymin||p[1]>ymax)return;ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),4.5,0,6.283);ctx.fill();});
+ if(legend){ctx.font="12px system-ui";legend.forEach((L2,k)=>{ctx.fillStyle=L2[1];ctx.fillText(L2[0],L+10,Tp+6+k*17);});}
+ if(point&&point[0]>=xmin&&point[0]<=xmax&&point[1]>=ymin&&point[1]<=ymax){ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(X(point[0]),Y(point[1]),6,0,6.283);ctx.fill();}
+}
+const NUM_RE=/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/;
+const RR_CAP=10000;
+function parseRR(text){
+ const toks=String(text).split(/[\s,;]+/).filter(s=>s.length);
+ if(toks.length>RR_CAP)return{vals:[],rejected:[],total:toks.length,overCap:true,
+  synthetic:false};
+ const vals=[],rejected=[];
+ toks.forEach(tok=>{if(!NUM_RE.test(tok)){rejected.push(tok);return;}
+  const v=Number(tok);if(!isFinite(v)||v<200||v>3000){rejected.push(tok);return;}vals.push(v);});
+ return{vals:vals,rejected:rejected,total:toks.length,overCap:false,
+  synthetic:String(text).trim().replace(/[\s,;]+/g," ")===RR_SAMPLE};
+}
+function hrvStats(vals,qtMs){
+ if(vals.length<3)return null;
+ const n=vals.length,mean=vals.reduce((s,v)=>s+v,0)/n;
+ const sdnn=Math.sqrt(vals.reduce((s,v)=>s+Math.pow(v-mean,2),0)/(n-1));
+ let ss=0,nn50=0;for(let k=1;k<n;k++){const d=vals[k]-vals[k-1];ss+=d*d;if(Math.abs(d)>50)nn50++;}
+ const rmssd=Math.sqrt(ss/(n-1)),pnn50=nn50/(n-1)*100;
+ const rrS=mean/1000;
+ return{n:n,mean:mean,hr:60000/mean,sdnn:sdnn,rmssd:rmssd,pnn50:pnn50,
+  qtcB:qtMs/Math.sqrt(rrS),qtcF:qtMs/Math.cbrt(rrS),
+  min:minMaxOf(vals)[0],max:minMaxOf(vals)[1]};
+}
+function compute(){
+ const bad=[];const g=id=>{const r=val(id);if(r.bad)bad.push(id);return r.v;};
+ const i={};Object.values(CTL).flat().forEach(c=>i[c[0]]=g(c[0]));
+ // 1 amplifier
+ const zeOhm=i.ze_kohm*1000,zinOhm=i.zin_mohm*1e6;
+ const atten=zinOhm/(zinOhm+zeOhm),attenDb=20*Math.log10(atten);
+ const gainLin=Math.pow(10,i.gain_db/20);
+ const sigInUv=i.ecg_uv*atten,outMv=sigInUv*gainLin/1000;
+ const cmErrUv=i.vcm_mv*1000/Math.pow(10,i.cmrr_db/20);
+ const cmOutMv=cmErrUv*gainLin/1000;
+ const enbw=Math.PI/2*i.bw_hz;
+ const johnsonUv=Math.sqrt(4*KB*(i.temp_c+273.15)*zeOhm*enbw)*1e6;
+ const johnsonAttUv=johnsonUv*atten;
+ const snrDb=(johnsonAttUv>0&&isFinite(johnsonAttUv))?20*Math.log10(sigInUv/johnsonAttUv):null;
+ const ampSaturation=Math.abs(outMv)>10000||Math.abs(cmOutMv)>10000;
+ // 2 HRV
+ const rr=parseRR($("rrText").value);
+ const hrv=(rr.rejected.length===0&&!rr.overCap)?hrvStats(rr.vals,i.qt_ms):null;
+ $("rrText").setAttribute("aria-invalid",rr.rejected.length||rr.overCap||rr.vals.length<3?"true":"false");
+ const qtClipped=bad.includes("qt_ms");
+ const qtRrInconsistent=hrv!==null&&i.qt_ms>=hrv.mean;
+ // 3 oximetry
+ const ratioRed=i.ac_red/i.dc_red,ratioIr=i.ac_ir/i.dc_ir;
+ let ratioR=(ratioIr>0&&isFinite(ratioIr)&&isFinite(ratioRed))?ratioRed/ratioIr:null;
+ if(ratioR!==null&&!isFinite(ratioR))ratioR=null;
+ let spo2Raw=ratioR===null?null:110-25*ratioR;
+ if(spo2Raw!==null&&!isFinite(spo2Raw)){spo2Raw=null;ratioR=null;}
+ const piImpossible=(isFinite(ratioRed)&&ratioRed>1)||(isFinite(ratioIr)&&ratioIr>1);
+ const spo2=spo2Raw===null?null:Math.min(100,Math.max(70,spo2Raw));
+ const spo2Clipped=spo2Raw!==null&&(spo2Raw<70||spo2Raw>100);
+ const piRed=ratioRed*100,piIr=ratioIr*100;
+ const absorbance=i.eps_beer*i.conc_mmol*i.path_cm;
+ const transmittance=Math.pow(10,-absorbance);
+ // 4 hemodynamics
+ const bpOk=i.sbp_mmhg>i.dbp_mmhg;
+ const map=bpOk?i.dbp_mmhg+(i.sbp_mmhg-i.dbp_mmhg)/3:null;
+ const pulseP=bpOk?i.sbp_mmhg-i.dbp_mmhg:null;
+ const co=i.hr_bpm*i.sv_ml/1000;
+ const svrNonpositive=map!==null&&i.cvp_mmhg>=map;
+ const svrWood=(map!==null&&co>0&&!svrNonpositive)?(map-i.cvp_mmhg)/co:null;
+ const svrDyn=svrWood===null?null:svrWood*80;
+ const mu=i.visc_mpas/1000,rM=i.vessel_r_mm/1000,lM=i.vessel_l_cm/100;
+ const poisR=8*mu*lM/(Math.PI*Math.pow(rM,4));
+ const poisRmmHg=poisR/(133.322*1e6);
+ const flowM3s=i.dp_mmhg*133.322/poisR;
+ const flowMlMin=flowM3s*1e6*60;
+ const vel=flowM3s/(Math.PI*rM*rM);
+ const reynolds=i.rho_blood*vel*2*rM/mu;
+ const shear=4*mu*flowM3s/(Math.PI*Math.pow(rM,3));
+ // 5 respiratory
+ const minuteVent=i.vt_ml*i.rr_bpm/1000;
+ const alveolarVent=(i.vt_ml-i.vd_ml)*i.rr_bpm/1000;
+ const vdFrac=i.vt_ml>0?i.vd_ml/i.vt_ml*100:null;
+ const fevRatio=i.fev1_l<=i.fvc_l?i.fev1_l/i.fvc_l:null;
+ const compliance=i.dv_ml/i.dp_cmh2o;
+ const complianceAbsurd=compliance>200||compliance<5;
+ const pao2Alv=(i.fio2_pct/100)*(i.patm_mmhg-47)-i.paco2_mmhg/i.rq;
+ const aaGrad=pao2Alv-i.pao2_mmhg;
+ const shunt=(i.sao2_pct<100&&i.svo2_pct<i.sao2_pct)?(100-i.sao2_pct)/(100-i.svo2_pct)*100:null;
+ // 6 ultrasound
+ const lambdaMm=i.c_tissue/(i.f_mhz*1e6)*1000;
+ const axialRes=i.cycles*lambdaMm/2;
+ const z1=i.rho1*i.c1_ms/1e6,z2=i.rho2*i.c2_ms/1e6;
+ const reflI=Math.pow((z2-z1)/(z2+z1),2);
+ const attenOne=i.alpha_db*i.f_mhz*i.depth_cm,attenRound=2*attenOne;
+ const cosA=Math.cos(i.angle_deg*Math.PI/180);
+ const dopplerV=cosA>0?i.fd_hz*i.c_tissue/(2*i.f_mhz*1e6*cosA):null;
+ const fdPerMs=2*i.f_mhz*1e6*cosA/i.c_tissue;
+ // 7 defibrillator RC
+ const energy=0.5*(i.cap_uf*1e-6)*i.v_charge*i.v_charge;
+ const tauMs=i.r_chest*(i.cap_uf*1e-6)*1000;
+ const iPeak=i.v_charge/i.r_chest;
+ const fracDel=i.v_charge>0?1-Math.exp(-2*i.t_trunc_ms/tauMs):null;
+ const eDel=fracDel===null?0:energy*fracDel;
+ const rcAbsurd=energy>1000||iPeak>200;
+ const vResid=i.v_charge*Math.exp(-i.t_trunc_ms/tauMs);
+ const invalidReasons=[];
+ if(bad.length)invalidReasons.push("clamped_or_defaulted_inputs");
+ if(rr.overCap)invalidReasons.push("rr_over_declared_cap_10000");
+ if(rr.rejected.length)invalidReasons.push("rr_rejected_entries");
+ if(qtRrInconsistent)invalidReasons.push("qt_ge_mean_rr");
+ if(rr.vals.length<3&&!rr.overCap)invalidReasons.push("rr_too_few");
+ if(spo2Clipped)invalidReasons.push("spo2_empirical_clipped");
+ if(ratioR===null)invalidReasons.push("oximetry_ratio_undefined");
+ if(piImpossible)invalidReasons.push("perfusion_index_impossible_gt_100pct");
+ if(svrNonpositive)invalidReasons.push("svr_nonpositive_cvp_ge_map");
+ if(!bpOk)invalidReasons.push("sbp_le_dbp");
+ if(reynolds>2000)invalidReasons.push("reynolds_above_laminar");
+ if(i.vt_ml<=i.vd_ml)invalidReasons.push("vt_le_vd");
+ if(fevRatio===null)invalidReasons.push("fev1_gt_fvc");
+ if(aaGrad<0)invalidReasons.push("aa_gradient_negative");
+ if(shunt===null)invalidReasons.push("shunt_approx_undefined");
+ if(i.angle_deg>=80)invalidReasons.push("doppler_angle_ge_80");
+ R={inputs:i,bad:bad,invalidReasons:invalidReasons,
+  atten:atten,attenDb:attenDb,gainLin:gainLin,sigInUv:sigInUv,outMv:outMv,cmErrUv:cmErrUv,cmOutMv:cmOutMv,johnsonUv:johnsonUv,johnsonAttUv:johnsonAttUv,enbw:enbw,snrDb:snrDb,ampSaturation:ampSaturation,qtClipped:qtClipped,qtRrInconsistent:qtRrInconsistent,
+  rr:rr,hrv:hrv,ratioRed:ratioRed,ratioIr:ratioIr,ratioR:ratioR,spo2Raw:spo2Raw,spo2:spo2,spo2Clipped:spo2Clipped,piRed:piRed,piIr:piIr,piImpossible:piImpossible,absorbance:absorbance,transmittance:transmittance,
+  bpOk:bpOk,map:map,pulseP:pulseP,co:co,svrWood:svrWood,svrDyn:svrDyn,svrNonpositive:svrNonpositive,poisR:poisR,poisRmmHg:poisRmmHg,flowMlMin:flowMlMin,vel:vel,reynolds:reynolds,shear:shear,
+  minuteVent:minuteVent,alveolarVent:alveolarVent,vdFrac:vdFrac,fevRatio:fevRatio,compliance:compliance,complianceAbsurd:complianceAbsurd,pao2Alv:pao2Alv,aaGrad:aaGrad,shunt:shunt,
+  lambdaMm:lambdaMm,axialRes:axialRes,z1:z1,z2:z2,reflI:reflI,attenOne:attenOne,attenRound:attenRound,dopplerV:dopplerV,fdPerMs:fdPerMs,
+  energy:energy,tauMs:tauMs,iPeak:iPeak,fracDel:fracDel,eDel:eDel,vResid:vResid,rcAbsurd:rcAbsurd};
+ render(bad);drawPlots();
+}
+const KPI_ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l2-6 3.5 11 2.5-5H21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function kpiCard(ar,en,val,unit,cls){if(val==="—"){unit="";cls="bad";}
+ const st=cls==="bad"?(lang==="ar"?"✕ غير صالح / غير معرّف":"✕ invalid / undefined")
+  :cls==="warn"?(lang==="ar"?"⚠ تنبيه — راجع التحذيرات":"⚠ caution — see warnings")
+  :(lang==="ar"?"✓ ضمن النطاق":"✓ in range");
+ const label=(lang==="ar"?ar:en)+": "+val+" "+unit+" — "+st;
+ return '<div class="kpi '+(cls||"")+'" role="group" aria-label="'+escHtml(label)+'">'+KPI_ICON+
+  '<span class="kl" data-ar="'+escHtml(ar)+'" data-en="'+escHtml(en)+'">'+escHtml(lang==="ar"?ar:en)+'</span>'+
+  '<div class="kv">'+escHtml(val)+'</div><div class="ku">'+escHtml(unit)+'</div>'+
+  '<div class="ks '+(cls||"ok")+'">'+escHtml(st)+'</div></div>';}
+function render(bad){
+ const r=R,t=T[lang],i=r.inputs,ar=lang==="ar";
+ $("kpis").innerHTML=
+  kpiCard("SNR مضخّم (جونسون فقط، حد متفائل)","Amplifier SNR (Johnson only, optimistic bound)",fmt(r.snrDb,1),"dB",r.snrDb!==null&&r.snrDb<20?"warn":"")+
+  kpiCard("خطأ نمط مشترك مكافئ للدخل","Input-referred CM error",fmt(r.cmErrUv,2),"µV",r.cmErrUv>=r.sigInUv?"bad":"")+
+  kpiCard(r.rr.synthetic?"معدل قلب من RR (اصطناعي موسوم)":"معدل قلب من RR",r.rr.synthetic?"Heart rate from RR (synthetic, labelled)":"Heart rate from RR",r.hrv?fmt(r.hrv.hr,1):"—","bpm",r.hrv?"":"bad")+
+  kpiCard(r.rr.synthetic?"SDNN (عيّني، اصطناعي موسوم)":"SDNN (عيّني موسوم)",r.rr.synthetic?"SDNN (sample, synthetic labelled)":"SDNN (labelled sample)",r.hrv?fmt(r.hrv.sdnn,1):"—","ms",r.hrv?"":"bad")+
+  kpiCard(r.rr.synthetic?"RMSSD (اصطناعي موسوم)":"RMSSD",r.rr.synthetic?"RMSSD (synthetic, labelled)":"RMSSD",r.hrv?fmt(r.hrv.rmssd,1):"—","ms",r.hrv?"":"bad")+
+  kpiCard("QTc Bazett من متوسط RR (موسوم)"+(r.qtClipped?" — QT مقصوص":""),"QTc Bazett from mean RR (labelled)"+(r.qtClipped?" — QT clipped":""),r.hrv?fmt(r.hrv.qtcB,0):"—","ms",!r.hrv||r.qtRrInconsistent?"bad":r.qtClipped?"warn":"")+
+  kpiCard("SpO2 تجريبية موسومة","SpO2 empirical labelled",fmt(r.spo2,1),"%",r.spo2===null||r.spo2Clipped?"bad":"warn")+
+  kpiCard("متوسط ضغط MAP (تقريب موسوم)","MAP (labelled approx.)",fmt(r.map,1),"mmHg",r.map===null?"bad":"")+
+  kpiCard("نتاج قلبي CO","Cardiac output CO",fmt(r.co,2),"L/min")+
+  kpiCard("تهوية سنخية","Alveolar ventilation",fmt(r.alveolarVent,2),"L/min",r.alveolarVent<=0?"bad":"")+
+  kpiCard("PAO2 مبسطة موسومة","PAO2 simplified labelled",fmt(r.pao2Alv,0),"mmHg",r.aaGrad<0?"warn":"")+
+  kpiCard("طول موجة فوق صوتية λ","Ultrasound wavelength λ",fmt(r.lambdaMm,3),"mm")+
+  kpiCard("سرعة دوبلر","Doppler velocity",fmt(r.dopplerV,3),"m/s",i.angle_deg>=80?"bad":i.angle_deg>=70?"warn":"")+
+  kpiCard("طاقة RC مخزنة (تعليمية)","Stored RC energy (educational)",fmt(r.energy,0),"J",r.rcAbsurd?"bad":"warn");
+ const ls=$("liveSummary");
+ if(ls){const txt=(ar?"ملخص حي: SNR ":"Live summary: SNR ")+fmt(r.snrDb,1)+" dB, "+
+  (ar?"معدل قلب ":"heart rate ")+(r.hrv?fmt(r.hrv.hr,0)+" bpm":"—")+", SpO2 "+fmtU(r.spo2,0,"%")+", MAP "+fmtU(r.map,0,"mmHg")+
+  ", CO "+fmt(r.co,1)+" L/min";
+  if(ls.textContent!==txt)ls.textContent=txt;}
+ const invFor=key=>{const ids=CTL[key].map(c=>c[0]).filter(id=>bad.includes(id));
+  return ids.length?[[t.invalid+" ("+ids.join(", ")+")","warn"]]:[];};
+ $("amplifierOut").innerHTML=table([
+  ["عامل توهين مقسّم الجهد Zin/(Zin+Ze)","Divider attenuation Zin/(Zin+Ze)",fmt(r.atten,5)+" ("+fmt(r.attenDb,3)+" dB)"],
+  ["فقد إشارة عند الدخل","Signal loss at input",fmtPct((1-r.atten)*100)],
+  ["كسب خطي 10^(dB/20)","Linear gain 10^(dB/20)",fmt(r.gainLin,1)+" ×"],
+  ["إشارة ECG بعد التوهين","ECG signal after attenuation",fmt(r.sigInUv,1)+" µV"],
+  ["خرج مضخّم للإشارة","Amplifier signal output",fmt(r.outMv,2)+" mV"],
+  ["خطأ نمط مشترك مكافئ للدخل","Input-referred CM error",fmt(r.cmErrUv,3)+" µV"],
+  ["خطأ نمط مشترك عند الخرج","CM error at output",fmt(r.cmOutMv,3)+" mV"],
+  ["عرض نطاق مكافئ للضوضاء ENBW=(π/2)B (قطب واحد موسوم)","Equivalent noise bandwidth ENBW=(π/2)B (labelled single pole)",fmt(r.enbw,1)+" Hz"],
+  ["ضوضاء جونسون √(4kTR·ENBW) عند المصدر","Johnson noise √(4kTR·ENBW) at source",fmt(r.johnsonUv,3)+" µV rms"],
+  ["ضوضاء جونسون بعد مقسّم الجهد (مرجع SNR الموحّد)","Johnson noise after divider (unified SNR reference)",fmt(r.johnsonAttUv,4)+" µV rms"],
+  ["SNR بمرجع موحّد (جونسون فقط، حد متفائل موسوم)","SNR unified reference (Johnson only, labelled optimistic)",fmtU(r.snrDb,1,"dB")],
+  ["عرض نطاق B","Bandwidth B",fmt(i.bw_hz,1)+" Hz"]]);
+ warns($("amplifierWarn"),invFor("amplifier")
+  .concat(r.atten<0.9?[[t.attenBad,"warn"]]:[])
+  .concat(r.cmErrUv>=r.sigInUv?[[t.cmBig,"bad"]]:[])
+  .concat(r.snrDb!==null&&r.snrDb<20?[[t.snrLow,"warn"]]:[])
+  .concat(r.ampSaturation?[[t.satWarn,"bad"]]:[]));
+ const h=r.hrv;
+ $("hrvOut").innerHTML=table([
+  ["فواصل RR صالحة / مرفوضة","Valid / rejected RR intervals",String(r.rr.vals.length)+" / "+String(r.rr.rejected.length)],
+  ["مصدر القائمة","List source",r.rr.synthetic?(ar?"عيّنة اصطناعية موسومة":"labelled synthetic sample"):(ar?"إدخال المستخدم":"user input")],
+  ["متوسط RR","Mean RR",h?fmt(h.mean,1)+" ms":"—"],
+  ["معدل قلب HR","Heart rate HR",h?fmt(h.hr,1)+" bpm":"—"],
+  ["SDNN (انحراف عيّني n−1 موسوم)","SDNN (labelled sample std n−1)",h?fmt(h.sdnn,1)+" ms":"—"],
+  ["RMSSD","RMSSD",h?fmt(h.rmssd,1)+" ms":"—"],
+  ["pNN50","pNN50",h?fmt(h.pnn50,1)+" %":"—"],
+  ["أدنى / أعلى RR","Min / max RR",h?fmt(h.min,0)+" / "+fmt(h.max,0)+" ms":"—"],
+  ["QT مدخل (بعد القصّ إن وجد)","Entered QT (after clipping if any)",fmt(i.qt_ms,0)+" ms"+(r.qtClipped?(ar?" (مقصوص)":" (clipped)"):"")],
+  ["QTc Bazett ‏QT/√(متوسط RR) (موسوم)","QTc Bazett QT/√(mean RR) (labelled)",h?fmt(h.qtcB,1)+" ms":"—"],
+  ["QTc Fridericia ‏QT/∛(متوسط RR) (موسوم)","QTc Fridericia QT/∛(mean RR) (labelled)",h?fmt(h.qtcF,1)+" ms":"—"]]);
+ const rrRej=r.rr.rejected.length?[[(ar?"قيم RR مرفوضة ("+r.rr.rejected.length+"، خارج 200–3000 ms أو غير رقمية) — لم تُحسب القائمة: ":"Rejected RR entries ("+r.rr.rejected.length+", outside 200–3000 ms or non-numeric) — list not computed: ")+r.rr.rejected.slice(0,10).join(", ")+(r.rr.rejected.length>10?(ar?" … و"+(r.rr.rejected.length-10)+" قيمة مرفوضة أخرى غير معروضة":" … and "+(r.rr.rejected.length-10)+" more rejected entries not shown"):""),"bad"]]:[];
+ warns($("hrvWarn"),invFor("hrv").concat(rrRej)
+  .concat(r.rr.overCap?[[t.rrCap+" ("+r.rr.total+")","bad"]]:[])
+  .concat(r.qtClipped?[[t.qtClip,"warn"]]:[])
+  .concat(r.qtRrInconsistent?[[t.qtRrBad,"bad"]]:[])
+  .concat(!r.rr.overCap&&r.rr.vals.length<3?[[t.rrFew,"bad"]]:[])
+  .concat(r.rr.rejected.length||r.rr.overCap?[]:[[r.rr.synthetic?t.rrSynth:t.rrUser,r.rr.synthetic?"warn":"ok"]])
+  .concat([[t.qtcWarn,"warn"]]));
+ $("oximetryOut").innerHTML=table([
+  ["(AC/DC) عند 660 nm","(AC/DC) at 660 nm",fmt(r.ratioRed,5)],
+  ["(AC/DC) عند 940 nm","(AC/DC) at 940 nm",fmt(r.ratioIr,5)],
+  ["نسبة النسب R","Ratio of ratios R",fmt(r.ratioR,3)],
+  ["SpO2 خام 110−25R (تجريبية موسومة)","Raw SpO2 110−25R (labelled empirical)",fmtU(r.spo2Raw,1,"%")],
+  ["SpO2 معروضة (مقصوصة 70–100 موسومة)","Shown SpO2 (clipped 70–100, labelled)",fmtU(r.spo2,1,"%")],
+  ["مؤشر تروية PI عند 660 / 940 nm","Perfusion index PI at 660 / 940 nm",fmtPct(r.piRed)+" / "+fmtPct(r.piIr)],
+  ["امتصاص Beer–Lambert ‏A=εcl","Beer–Lambert absorbance A=εcl",fmt(r.absorbance,3)],
+  ["نفاذية T=10^(−A)","Transmittance T=10^(−A)",fmt(r.transmittance*100,1)+" %"]]);
+ warns($("oximetryWarn"),invFor("oximetry")
+  .concat([[t.spo2Emp,"warn"]])
+  .concat(r.ratioR===null?[[t.rUndef,"bad"]]:[])
+  .concat(r.piImpossible?[[t.piImpossible,"bad"]]:[])
+  .concat(r.spo2Clipped?[[t.spo2Clip,"bad"]]:[])
+  .concat(r.piIr<0.3?[[t.piLow,"warn"]]:[]));
+ $("hemodynamicsOut").innerHTML=table([
+  ["متوسط ضغط MAP (تقريب ثلثي موسوم)","MAP (labelled one-third approx.)",fmtU(r.map,1,"mmHg")],
+  ["ضغط نبضي SBP−DBP","Pulse pressure SBP−DBP",fmtU(r.pulseP,0,"mmHg")],
+  ["نتاج قلبي CO=HR×SV","Cardiac output CO=HR×SV",fmt(r.co,2)+" L/min"],
+  ["SVR بوحدات Wood","SVR in Wood units",fmtU(r.svrWood,2,"mmHg·min/L")],
+  ["SVR بوحدات dyn·s·cm⁻⁵","SVR in dyn·s·cm⁻⁵",fmtU(r.svrDyn,0,"dyn·s·cm⁻⁵")],
+  ["مقاومة بوازوي 8µL/(πr⁴)","Poiseuille resistance 8µL/(πr⁴)",fmt(r.poisR,3)+" Pa·s/m³"],
+  ["مقاومة بوازوي (mmHg·s/mL)","Poiseuille resistance (mmHg·s/mL)",fmt(r.poisRmmHg,4)+" mmHg·s/mL"],
+  ["تدفق وعاء Q=ΔP/R","Vessel flow Q=ΔP/R",fmt(r.flowMlMin,1)+" mL/min"],
+  ["سرعة متوسطة في الوعاء","Mean vessel velocity",fmt(r.vel,3)+" m/s"],
+  ["عدد رينولدز Re","Reynolds number Re",fmt(r.reynolds,0)],
+  ["إجهاد قص جداري τ=4µQ/(πr³) (موسوم)","Wall shear stress τ=4µQ/(πr³) (labelled)",fmt(r.shear,2)+" Pa"]]);
+ warns($("hemodynamicsWarn"),invFor("hemodynamics")
+  .concat(!r.bpOk?[[t.sbpBad,"bad"]]:[])
+  .concat(r.svrNonpositive?[[t.svrBad,"bad"]]:[])
+  .concat(r.reynolds>2000?[[t.reHigh,"bad"]]:[])
+  .concat([[t.shearNote,"ok"]]));
+ $("respiratoryOut").innerHTML=table([
+  ["تهوية دقيقة VT×RR","Minute ventilation VT×RR",fmt(r.minuteVent,2)+" L/min"],
+  ["تهوية سنخية (VT−VD)×RR","Alveolar ventilation (VT−VD)×RR",fmt(r.alveolarVent,2)+" L/min"],
+  ["كسر حيز ميت VD/VT","Dead-space fraction VD/VT",fmt(r.vdFrac,1)+" %"],
+  ["نسبة FEV1/FVC","FEV1/FVC ratio",r.fevRatio===null?"—":fmt(r.fevRatio*100,1)+" %"],
+  ["مطاوعة ΔV/ΔP","Compliance ΔV/ΔP",fmt(r.compliance,1)+" mL/cmH2O"],
+  ["PAO2 سنخي (مبسطة موسومة)","Alveolar PAO2 (labelled simplified)",fmt(r.pao2Alv,1)+" mmHg"],
+  ["فرق A–a ‏PAO2−PaO2","A–a difference PAO2−PaO2",fmt(r.aaGrad,1)+" mmHg"],
+  ["كسر تحويلة تقريبي موسوم (تشبع فقط)","Approx. shunt fraction labelled (saturation only)",r.shunt===null?"—":fmtPct(r.shunt)]]);
+ warns($("respiratoryWarn"),invFor("respiratory")
+  .concat(i.vt_ml<=i.vd_ml?[[t.vtBad,"bad"]]:[])
+  .concat(r.fevRatio===null?[[t.fevBad,"bad"]]:[])
+  .concat(r.aaGrad<0?[[t.aaNeg,"warn"]]:[])
+  .concat(r.shunt===null?[[t.shuntBad,"warn"]]:[])
+  .concat(r.complianceAbsurd?[[t.complAbsurd,"warn"]]:[]));
+ $("ultrasoundOut").innerHTML=table([
+  ["طول موجة λ=c/f","Wavelength λ=c/f",fmt(r.lambdaMm,3)+" mm"],
+  ["دقة محورية تقريبية موسومة (دورات×λ/2)","Approx. axial resolution labelled (cycles×λ/2)",fmt(r.axialRes,3)+" mm"],
+  ["معاوقة صوتية Z1=ρ1c1","Acoustic impedance Z1=ρ1c1",fmt(r.z1,3)+" MRayl"],
+  ["معاوقة صوتية Z2=ρ2c2","Acoustic impedance Z2=ρ2c2",fmt(r.z2,3)+" MRayl"],
+  ["معامل انعكاس شدة (عمودي)","Intensity reflection coefficient (normal)",fmt(r.reflI*100,3)+" %"],
+  ["معامل نفاذ شدة 1−R","Intensity transmission 1−R",fmt((1-r.reflI)*100,2)+" %"],
+  ["توهين أحادي α·f·عمق","One-way attenuation α·f·depth",fmt(r.attenOne,1)+" dB"],
+  ["توهين ذهاب وإياب","Round-trip attenuation",fmt(r.attenRound,1)+" dB"],
+  ["سرعة دوبلر v=fd·c/(2f·cosθ)","Doppler velocity v=fd·c/(2f·cosθ)",fmtU(r.dopplerV,3,"m/s")],
+  ["حساسية fd لكل 1 m/s","fd sensitivity per 1 m/s",fmt(r.fdPerMs,0)+" Hz/(m/s)"]]);
+ warns($("ultrasoundWarn"),invFor("ultrasound")
+  .concat(i.angle_deg>=80?[[t.angleBad,"bad"]]:i.angle_deg>=70?[[t.angleWarn,"warn"]]:[]));
+ $("defibrillatorOut").innerHTML=table([
+  ["طاقة مخزنة ½CV²","Stored energy ½CV²",fmt(r.energy,1)+" J"],
+  ["ثابت زمني τ=RC","Time constant τ=RC",fmt(r.tauMs,4)+" ms"],
+  ["تيار ذروة V/R","Peak current V/R",fmt(r.iPeak,3)+" A"],
+  ["كسر طاقة مُسلّمة عند القطع (أسي مقطوع موسوم)","Delivered energy fraction at truncation (labelled truncated exp.)",r.fracDel===null?"—":fmtPct(r.fracDel*100)],
+  ["طاقة مُسلّمة عند القطع (موسومة)","Delivered energy at truncation (labelled)",fmt(r.eDel,1)+" J"],
+  ["جهد متبقٍ عند القطع","Residual voltage at truncation",fmt(r.vResid,0)+" V"],
+  ["طاقة متبقية في المكثف","Energy remaining in capacitor",fmt(r.energy-r.eDel,1)+" J"]]);
+ warns($("defibrillatorWarn"),invFor("defibrillator").concat(r.rcAbsurd?[[t.rcAbsurd,"warn"]]:[]).concat([[t.defibSafe,"bad"]]));
+}
+function drawPlots(){
+ const r=R,i=r.inputs;
+ plot("amplifierCanvas",[{c:"#34ffb2",f:f=>i.gain_db-10*Math.log10(1+Math.pow(f/i.bw_hz,2))}],
+  0,Math.max(5*i.bw_hz,1),i.gain_db-16,i.gain_db+2,lang==="ar"?"التردد f (Hz)":"frequency f (Hz)",lang==="ar"?"الكسب (dB)":"gain (dB)",[i.bw_hz,i.gain_db-3.01]);
+ const vals=r.rr.rejected.length===0?r.rr.vals:[];
+ if(vals.length>=2){
+  const interp=x=>{const k=Math.min(vals.length-2,Math.max(0,Math.floor(x-1)));const fr=Math.min(1,Math.max(0,x-1-k));return vals[k]+(vals[k+1]-vals[k])*fr;};
+  const[lo,hi]=minMaxOf(vals),pad=Math.max(20,(hi-lo)*0.15);
+  const xsIdx=vals.map((v,k)=>k+1);
+  plot("hrvCanvas",[{c:"#38e1ff",f:interp}],1,vals.length,lo-pad,hi+pad,lang==="ar"?"النبضة":"beat",lang==="ar"?"الفاصل RR (ms)":"RR interval (ms)",null,r.hrv?r.hrv.mean:null,null,
+   vals.length<=600?vals.map((v,k)=>[k+1,v]):null,xsIdx);
+ }else{
+  const cv=$("hrvCanvas");if(cv.getContext)cv.getContext("2d").clearRect(0,0,cv.width,cv.height);
+ }
+ const rAxisMax=r.ratioR!==null&&isFinite(r.ratioR)?Math.max(2,r.ratioR*1.08):2;
+ plot("oximetryCanvas",[{c:"#ff5ea8",f:x=>Math.min(100,Math.max(70,110-25*x))}],
+  0,rAxisMax,65,105,lang==="ar"?"النسبة R":"ratio R",lang==="ar"?"التشبع SpO2 (%)":"saturation SpO2 (%)",r.ratioR===null?null:[r.ratioR,r.spo2],90);
+ const rMax=Math.max(3,i.vessel_r_mm*1.6);
+ const flowAt=rmm=>{const rr2=rmm/1000;const Rr=8*(i.visc_mpas/1000)*(i.vessel_l_cm/100)/(Math.PI*Math.pow(rr2,4));return i.dp_mmhg*133.322/Rr*1e6*60;};
+ plot("hemodynamicsCanvas",[{c:"#34ffb2",f:flowAt}],0.05,rMax,0,Math.max(flowAt(rMax)*1.05,0.001),lang==="ar"?"نصف القطر r (mm)":"radius r (mm)",lang==="ar"?"التدفق Q (mL/min)":"flow Q (mL/min)",[i.vessel_r_mm,r.flowMlMin]);
+ plot("respiratoryCanvas",[
+  {c:"#38e1ff",f:rr2=>i.vt_ml*rr2/1000},
+  {c:"#34ffb2",f:rr2=>(i.vt_ml-i.vd_ml)*rr2/1000}],
+  0,60,Math.min(0,(i.vt_ml-i.vd_ml)*60/1000),Math.max(i.vt_ml*60/1000,1),lang==="ar"?"المعدل (/min)":"rate (/min)",lang==="ar"?"التهوية (L/min)":"ventilation (L/min)",[i.rr_bpm,r.alveolarVent],null,
+  [["VE","#38e1ff"],["VA","#34ffb2"]]);
+ const vAt=a=>{const c=Math.cos(a*Math.PI/180);return c>0?i.fd_hz*i.c_tissue/(2*i.f_mhz*1e6*c):NaN;};
+ const vCap=Math.max((r.dopplerV||0)*2,0.1);
+ plot("ultrasoundCanvas",[{c:"#8a7dff",f:vAt}],0,89.9,0,vCap,lang==="ar"?"الزاوية θ (°)":"angle θ (°)",lang==="ar"?"السرعة v (m/s)":"velocity v (m/s)",r.dopplerV===null?null:[i.angle_deg,r.dopplerV],null,null,null,720);
+ const tMax=Math.max(3*r.tauMs,i.t_trunc_ms*1.3,1);
+ plot("defibrillatorCanvas",[{c:"#ffd166",f:tt=>i.v_charge*Math.exp(-tt/r.tauMs)}],
+  0,tMax,0,Math.max(i.v_charge*1.08,1),lang==="ar"?"الزمن t (ms)":"time t (ms)",lang==="ar"?"الجهد V (V)":"voltage V (V)",[i.t_trunc_ms,r.vResid]);
+ if(csvRes)drawCsvPlot();
+}
+// CSV biosignal
+const MAX_CSV_CHARS=200000;
+function normCsvFingerprint(text){if(text===null||text===undefined)return null;
+ return String(text).replace(/\r\n?/g,"\n").split("\n").map(ln=>ln.trim()).join("\n").replace(/\n+$/,"");}
+function isSampleCsv(text){return csvSampleText!==null&&normCsvFingerprint(text)===normCsvFingerprint(csvSampleText);}
+function csvErr(ar,en){const e=new Error(ar);e.ar=ar;e.en=en;return e;}
+function parseCsvLine(ln,rowNum){
+ const fields=[];let cur="",inQ=false;
+ for(let k=0;k<ln.length;k++){const ch=ln[k];
+  if(inQ){if(ch==='"'){if(ln[k+1]==='"'){cur+='"';k++;}else inQ=false;}else cur+=ch;}
+  else if(ch==='"'&&cur.trim()===""){inQ=true;cur="";}
+  else if(ch===","){fields.push(cur);cur="";}
+  else if(ch==='"')throw csvErr("اقتباس CSV غير قياسي في صف "+rowNum+" — استخدم اقتباساً قياسياً حول الحقل كاملاً أو بلا اقتباس","Non-standard CSV quoting in row "+rowNum+" — quote the whole field in standard CSV form or not at all");
+  else cur+=ch;}
+ if(inQ)throw csvErr("اقتباس CSV غير مغلق في صف "+rowNum,"Unclosed CSV quote in row "+rowNum);
+ fields.push(cur);return fields;
+}
+function parseCsv(text){
+ if(text.length>MAX_CSV_CHARS){
+  const ls=String(text).replace(/^\uFEFF/,"").split(/\r?\n/);
+  const ne=[];ls.forEach((ln,idx)=>{if(ln.trim().length)ne.push({ln:ln,row:idx+1});});
+  const hdr=ne.length&&/^"?time_s"?\s*,\s*"?value"?$/i.test(ne[0].ln.trim());
+  const nData=Math.max(0,ne.length-(hdr?1:0));
+  const e=csvErr("رفض كلي: النص الملصق "+text.length+" حرف يتجاوز حد "+MAX_CSV_CHARS+" حرف المعلن قبل التحليل — لم يُحلَّل أي صف من "+nData+" صف بيانات","Whole-file rejection: pasted text is "+text.length+" characters, over the declared "+MAX_CSV_CHARS+"-character limit before parsing — none of the "+nData+" data rows was analysed");
+  e.rejected=[{row:ne.length?ne[hdr?1:0].row:1,
+   ar:"رفض كلي لتجاوز حد "+MAX_CSV_CHARS+" حرف ("+text.length+" حرف) — "+nData+" صف بيانات مرفوضة كلها ولم يُحلَّل أي منها",
+   en:"whole-file rejection over the "+MAX_CSV_CHARS+"-character limit ("+text.length+" characters) — all "+nData+" data rows rejected, none analysed"}];
+  e.rejectedCount=nData;e.wholeRejection="csv_over_declared_char_limit_"+MAX_CSV_CHARS;throw e;}
+ const rawLines=String(text).replace(/^\uFEFF/,"").split(/\r?\n/);
+ const entries=[];rawLines.forEach((ln,idx)=>{if(ln.trim().length)entries.push({ln:ln,row:idx+1});});
+ if(!entries.length)throw csvErr("لا بيانات","No data");
+ let start=0;const preRejected=[];
+ let first=null;
+ try{first=parseCsvLine(entries[0].ln,entries[0].row).map(s=>s.trim().toLowerCase());}
+ catch(e){preRejected.push({row:entries[0].row,ar:e.ar,en:e.en});start=1;}
+ if(first){
+  if(first.length===2&&first[0]==="time_s"&&first[1]==="value")start=1;
+  else if(first.some(c=>!NUM_RE.test(c))){
+   const e=csvErr("عنوان خاطئ في صف "+entries[0].row+": العنوان الوحيد المقبول time_s,value (الاقتباس القياسي مقبول في العنوان والبيانات على السواء) — رُفض الملف كله ("+entries.length+" صفاً) ولم يُحلَّل أي صف","Wrong header in row "+entries[0].row+": the only accepted header is time_s,value (standard quoting accepted in header and data alike) — whole file rejected ("+entries.length+" rows), no row analysed");
+   e.rejected=[{row:entries[0].row,
+    ar:"عنوان خاطئ — المقبول فقط time_s,value؛ رفض كلي للملف ("+entries.length+" صفاً) ولم يُحلَّل أي صف",
+    en:"wrong header — only time_s,value accepted; whole-file rejection ("+entries.length+" rows), no row analysed"}].concat(preRejected);
+   e.rejectedCount=entries.length;e.wholeRejection="csv_wrong_header";throw e;}}
+ const rows=entries.slice(start);
+ if(rows.length>2000){
+  const e=csvErr("رفض كلي: "+rows.length+" صف بيانات يتجاوز حد 2000 صف المعلن — لم يُحلَّل أي صف","Whole-file rejection: "+rows.length+" data rows exceed the declared 2000-row limit — no row analysed");
+  e.rejected=[{row:rows[0].row,
+   ar:"رفض كلي لتجاوز حد 2000 صف ("+rows.length+" صف بيانات) — الصفوف مرفوضة كلها ولم يُحلَّل أي منها",
+   en:"whole-file rejection over the 2000-row limit ("+rows.length+" data rows) — all rows rejected, none analysed"}];
+  e.rejectedCount=rows.length;e.wholeRejection="csv_over_declared_row_limit_2000";throw e;}
+ const pts=[],rejected=preRejected.slice();let prev=-Infinity;
+ rows.forEach(entry=>{
+  const rowNum=entry.row;
+  let parts;
+  try{parts=parseCsvLine(entry.ln,rowNum);}
+  catch(e){rejected.push({row:rowNum,ar:e.ar,en:e.en});return;}
+  if(parts.length!==2){rejected.push({row:rowNum,ar:"ليس عمودين بالضبط",en:"not exactly two columns"});return;}
+  const a=parts[0].trim(),b=parts[1].trim();
+  if(a===""||b===""){rejected.push({row:rowNum,ar:"قيمة فارغة",en:"empty value"});return;}
+  if(!NUM_RE.test(a)||!NUM_RE.test(b)){rejected.push({row:rowNum,ar:"ليست عدداً عشرياً/علمياً صارماً (يُرفض hex/binary وNaN واللانهاية)",en:"not a strict decimal/scientific number (hex/binary, NaN and infinity rejected)"});return;}
+  const tt=Number(a),v=Number(b);
+  if(!isFinite(tt)||!isFinite(v)){rejected.push({row:rowNum,ar:"قيمة غير منتهية",en:"non-finite value"});return;}
+  if(tt<0||tt>86400){rejected.push({row:rowNum,ar:"زمن خارج الحد المعلن 0–86400 s",en:"time outside the declared 0–86400 s limit"});return;}
+  if(Math.abs(v)>1e6){rejected.push({row:rowNum,ar:"قيمة خارج الحد المعلن ±1000000",en:"value outside the declared ±1000000 limit"});return;}
+  if(tt<=prev){rejected.push({row:rowNum,ar:"زمن غير متزايد بصرامة (مكرر/غير مرتب)",en:"time not strictly increasing (duplicate/unordered)"});return;}
+  if(prev>-Infinity&&tt-prev<1e-6-16*Number.EPSILON*Math.max(1,Math.abs(tt),Math.abs(prev))){rejected.push({row:rowNum,ar:"خطوة زمنية تحت الحد الأدنى المعلن 1 µs",en:"time step below the declared 1 µs minimum"});return;}
+  prev=tt;pts.push([tt,v]);});
+ if(pts.length<10){const e=csvErr("يلزم 10 نقاط صالحة على الأقل — الصالحة "+pts.length+" والمرفوضة "+rejected.length,"At least 10 valid points required — valid "+pts.length+", rejected "+rejected.length);
+  e.rejected=rejected;throw e;}
+ if(pts.every(p=>p[1]===pts[0][1])){const e=csvErr("كل القيم متساوية — لا قمم ولا تردد مهيمن","All values are equal — no peaks or dominant frequency");
+  e.rejected=rejected;throw e;}
+ return{pts:pts,rejected:rejected};
+}
+function thrVal(id,def,lo,hi){let v=parseFloat($(id).value);const bad=!isFinite(v)||v<lo||v>hi;
+ $(id).setAttribute("aria-invalid",bad?"true":"false");
+ if(!isFinite(v))return def;return Math.min(hi,Math.max(lo,v));}
+function thrInfo(id,def,lo,hi){const raw=parseFloat($(id).value);
+ return{value:thrVal(id,def,lo,hi),raw:isFinite(raw)?raw:null,clipped:!isFinite(raw)||raw<lo||raw>hi};}
+function analyseSignal(parsed){
+ const pts=parsed.pts,n=pts.length;
+ const ys=pts.map(p=>p[1]),mean=ys.reduce((s,v)=>s+v,0)/n;
+ const rms=Math.sqrt(ys.reduce((s,v)=>s+v*v,0)/n);
+ const[minV,maxV]=minMaxOf(ys),range=maxV-minV;
+ const thrI=thrInfo("thrPct",50,5,95),distI=thrInfo("minDistS",0.3,0,5);
+ const thrPct=thrI.value,minDist=distI.value;
+ const threshold=minV+thrPct/100*range;
+ let cand=[];
+ for(let k=0;k<n;){
+  let j=k;while(j+1<n&&ys[j+1]===ys[k])j++;
+  const v=ys[k];
+  const leftOk=k===0||ys[k-1]<v,rightOk=j===n-1||ys[j+1]<v;
+  const strict=(k>0&&ys[k-1]<v)||(j<n-1&&ys[j+1]<v);
+  if(v>threshold&&leftOk&&rightOk&&strict)
+   cand.push({idx:Math.floor((k+j)/2),endpoint:k===0||j===n-1});
+  k=j+1;}
+ cand.sort((a,b)=>ys[b.idx]-ys[a.idx]);
+ const keptC=[];
+ cand.forEach(c=>{if(keptC.every(j=>Math.abs(pts[c.idx][0]-pts[j.idx][0])>=minDist))keptC.push(c);});
+ keptC.sort((a,b)=>a.idx-b.idx);
+ const kept=keptC.map(c=>c.idx);
+ const peakTimes=kept.map(k=>pts[k][0]);
+ let peakHr=null,meanInterval=null;
+ if(peakTimes.length>=2){
+  const iv=[];for(let k=1;k<peakTimes.length;k++)iv.push(peakTimes[k]-peakTimes[k-1]);
+  meanInterval=iv.reduce((s,v)=>s+v,0)/iv.length;
+  peakHr=meanInterval>0?60/meanInterval:null;}
+ const duration=pts[n-1][0]-pts[0][0];
+ const dtAvg=duration/(n-1);
+ let dtVar=0;for(let k=1;k<n;k++){const d=pts[k][0]-pts[k-1][0]-dtAvg;dtVar+=d*d;}
+ const dtStd=Math.sqrt(dtVar/(n-1));
+ const nonuniform=dtAvg>0&&dtStd/dtAvg>0.05;
+ // Goertzel scan over DFT bins (mean removed, uniform-sampling assumption labelled)
+ const x=ys.map(v=>v-mean);
+ let bestK=1,bestAmp=-1;
+ const kMax=Math.floor(n/2);
+ for(let k=1;k<=kMax;k++){
+  const w=2*Math.PI*k/n,coeff=2*Math.cos(w);
+  let s0=0,s1=0,s2=0;
+  for(let j=0;j<n;j++){s0=x[j]+coeff*s1-s2;s2=s1;s1=s0;}
+  const power=Math.max(0,s1*s1+s2*s2-coeff*s1*s2);
+  const ampEst=Math.sqrt(power)*((n%2===0&&k===n/2)?1/n:2/n);
+  if(ampEst>bestAmp){bestAmp=ampEst;bestK=k;}}
+ const isNyquist=n%2===0&&bestK===n/2;
+ let domFreq=dtAvg>0?bestK/(n*dtAvg):null;
+ if(domFreq!==null&&!isFinite(domFreq))domFreq=null;
+ const wB=2*Math.PI*bestK/n;
+ let cA=0,cB=0;
+ for(let j=0;j<n;j++){cA+=x[j]*Math.cos(wB*j);cB+=x[j]*Math.sin(wB*j);}
+ if(isNyquist){cA*=1/n;cB=0;}else{cA*=2/n;cB*=2/n;}
+ const domAmp=Math.sqrt(cA*cA+cB*cB);
+ const domAmpNearZero=!(domAmp>1e-12*Math.max(range,Number.MIN_VALUE));
+ let resSS=0;
+ for(let j=0;j<n;j++){const model=cA*Math.cos(wB*j)+cB*Math.sin(wB*j);const e=x[j]-model;resSS+=e*e;}
+ const residRms=Math.sqrt(resSS/n);
+ const sampleRate=dtAvg>0?1/dtAvg:null;
+ const nonfiniteMetrics=![mean,rms,threshold,duration,dtAvg,domAmp,residRms].every(isFinite)
+  ||(peakHr!==null&&!isFinite(peakHr))||domFreq===null
+  ||(sampleRate!==null&&!isFinite(sampleRate));
+ return{n:n,pts:pts,rejected:parsed.rejected,mean:mean,rms:rms,minV:minV,maxV:maxV,range:range,
+  threshold:threshold,thrPct:thrPct,minDist:minDist,
+  thrClipped:thrI.clipped,thrRaw:thrI.raw,distClipped:distI.clipped,distRaw:distI.raw,
+  endpointPeak:keptC.some(c=>c.endpoint),
+  domAmpNearZero:domAmpNearZero,nonfiniteMetrics:nonfiniteMetrics,isNyquist:isNyquist,
+  peakIdx:kept,peakTimes:peakTimes,
+  peakCount:kept.length,meanInterval:meanInterval,peakHr:peakHr,
+  duration:duration,dtAvg:dtAvg,dtStd:dtStd,nonuniform:nonuniform,
+  domFreq:domFreq,domAmp:domAmp,residRms:residRms,sampleRate:sampleRate};
+}
+function drawCsvPlot(){
+ if(!csvRes)return;
+ const xs=csvRes.pts.map(p=>p[0]),ys=csvRes.pts.map(p=>p[1]);
+ const interp=x=>{
+  const pts=csvRes.pts;
+  if(x<=pts[0][0])return pts[0][1];
+  for(let j=1;j<pts.length;j++)if(x<=pts[j][0]){
+   const x0=pts[j-1][0],y0=pts[j-1][1],x1=pts[j][0],y1=pts[j][1];
+   return y0+(y1-y0)*(x-x0)/(x1-x0);}
+  return pts[pts.length-1][1];};
+ const[lo,hi]=minMaxOf(ys),[xlo,xhi]=minMaxOf(xs),pad=(hi-lo)*0.12||1;
+ plot("csvCanvas",[{c:"#34ffb2",f:interp}],xlo,xhi,lo-pad,hi+pad,
+  lang==="ar"?"الزمن (s)":"time (s)",lang==="ar"?"القيمة":"value",null,csvRes.threshold,null,
+  csvRes.peakIdx.map(k=>csvRes.pts[k]),xs);
+}
+function csvThrState(){
+ const t=thrInfo("thrPct",50,5,95),d=thrInfo("minDistS",0.3,0,5);
+ const current=csvDirty||!!csvError||!csvRes;
+ if(current)return{thrPct:t.value,thrRaw:t.raw,thrClipped:t.clipped,
+  minDist:d.value,distRaw:d.raw,distClipped:d.clipped,current:true};
+ return{thrPct:csvRes.thrPct,thrRaw:csvRes.thrRaw,thrClipped:csvRes.thrClipped,
+  minDist:csvRes.minDist,distRaw:csvRes.distRaw,distClipped:csvRes.distClipped,current:false};}
+function renderCsv(){
+ const ar=lang==="ar";
+ $("csvText").setAttribute("aria-invalid",csvError&&csvErrorKind==="parse"?"true":"false");
+ if(csvRes){
+  $("csvOut").innerHTML=table([
+   ["نقاط صالحة محللة / صفوف مرفوضة","Valid points analysed / rejected rows",String(csvRes.n)+" / "+String(csvRes.rejected.length)],
+   ["قمم مكشوفة (عتبة ومسافة دنيا موسومة)","Peaks detected (labelled threshold + min distance)",String(csvRes.peakCount)],
+   ["عتبة قمم مطلقة","Absolute peak threshold",fmt(csvRes.threshold,3)],
+   ["متوسط فاصل قمم","Mean peak interval",csvRes.meanInterval===null?"—":fmt(csvRes.meanInterval,3)+" s"],
+   ["معدل قلب من القمم","Heart rate from peaks",csvRes.peakHr===null?"—":fmt(csvRes.peakHr,1)+" bpm"],
+   ["متوسط / RMS","Mean / RMS",fmt(csvRes.mean,3)+" / "+fmt(csvRes.rms,3)],
+   ["أدنى / أعلى / مدى","Min / max / range",fmt(csvRes.minV,3)+" / "+fmt(csvRes.maxV,3)+" / "+fmt(csvRes.range,3)],
+   ["مدة / معدل عيّنات متوسط (موسوم)","Duration / mean sample rate (labelled)",fmtU(csvRes.duration,2,"s")+" / "+fmtU(csvRes.sampleRate,1,"Hz")],
+   ["تردد مهيمن DFT/Goertzel (عيّنات منتظمة موسومة)","Dominant frequency DFT/Goertzel (labelled uniform sampling)",fmtU(csvRes.domFreq,3,"Hz")],
+   ["سعة الجيب المهيمن","Dominant sinusoid amplitude",fmt(csvRes.domAmp,3)],
+   ["بقايا RMS بعد طرح الجيب المهيمن","Residual RMS after dominant sinusoid",fmt(csvRes.residRms,3)]]);
+  const peakSet=new Set(csvRes.peakIdx);
+  $("csvTable").innerHTML='<table><thead><tr><th scope="col">time_s</th><th scope="col">value</th><th scope="col">'+(ar?"قمة":"peak")+'</th></tr></thead><tbody>'+
+   csvRes.pts.slice(0,50).map((p,k)=>"<tr><td>"+fmt(p[0],3)+"</td><td>"+fmt(p[1],3)+"</td><td>"+(peakSet.has(k)?"●":"")+"</td></tr>").join("")+"</tbody></table>"+
+   (csvRes.pts.length>50?'<p class="figcap">'+(ar?"يُعرض أول 50 صفاً من ":"Showing first 50 rows of ")+csvRes.pts.length+"</p>":"");
+  const list=[];
+  if(csvError)list.push([ar?csvError.ar:csvError.en,"bad"]);
+  if(csvRes.rejected.length)list.push([(ar?"صفوف مرفوضة لم تُبتلع صامتاً ("+csvRes.rejected.length+"، كلها معروضة): ":"Rejected rows, not silently swallowed ("+csvRes.rejected.length+", all shown): ")+
+   csvRes.rejected.map(rj=>(ar?"صف ":"row ")+rj.row+" ("+(ar?rj.ar:rj.en)+")").join("؛ "),"bad"]);
+  const ts1=csvThrState();
+  if(ts1.thrClipped)list.push([T[lang].csvThrClip,"warn"]);
+  if(ts1.distClipped)list.push([T[lang].csvDistClip,"warn"]);
+  if(csvRes.domAmpNearZero)list.push([T[lang].csvDomZero,"warn"]);
+  if(csvRes.endpointPeak)list.push([T[lang].csvEndpoint,"warn"]);
+  if(csvRes.nonfiniteMetrics)list.push([T[lang].csvNonfinite,"bad"]);
+  if(csvDirty)list.push([T[lang].csvStale+(csvResultSynthetic?(ar?" (النتيجة القديمة من العيّنة الاصطناعية الموسومة)":" (stale result is from the labelled synthetic sample)"):""),"warn"]);
+  else if(!csvError)list.push([csvResultSynthetic?T[lang].csvSynth:T[lang].csvOk,csvResultSynthetic?"warn":"ok"]);
+  if(csvRes.peakCount<2)list.push([T[lang].csvNoPeaks,"warn"]);
+  if(csvRes.nonuniform)list.push([T[lang].csvNonuniform,"warn"]);
+  warns($("csvWarn"),list);
+  drawCsvPlot();
+ }else{
+  $("csvOut").innerHTML="";$("csvTable").innerHTML="";
+  const cc=$("csvCanvas");if(cc.getContext)cc.getContext("2d").clearRect(0,0,cc.width,cc.height);
+  const list=[];
+  if(csvError)list.push([ar?csvError.ar:csvError.en,"bad"]);
+  if(csvRejectedOnError.length){const nRej=csvRejectedCountOnError!==null?csvRejectedCountOnError:csvRejectedOnError.length;
+   list.push([(ar?"صفوف مرفوضة محفوظة التفاصيل ("+nRej+" مرفوضة"+(csvWholeRejection?" رفضاً كلياً":"")+"، التفاصيل معروضة): ":"Rejected rows with details retained ("+nRej+" rejected"+(csvWholeRejection?" in a whole-file rejection":"")+", details shown): ")+
+   csvRejectedOnError.map(rj=>(ar?"صف ":"row ")+rj.row+" ("+(ar?rj.ar:rj.en)+")").join("؛ "),"bad"]);}
+  const ts2=csvThrState();
+  if(ts2.thrClipped)list.push([T[lang].csvThrClip,"warn"]);
+  if(ts2.distClipped)list.push([T[lang].csvDistClip,"warn"]);
+  if(csvDirty&&csvError)list.push([T[lang].csvStale,"warn"]);
+  warns($("csvWarn"),list);
+ }
+}
+function analyseCsv(silent){
+ const text=$("csvText").value;
+ try{
+  csvRes=analyseSignal(parseCsv(text));csvRejectedOnError=[];csvRejectedCountOnError=null;csvWholeRejection=null;
+  csvAnalysedText=text;csvDirty=false;csvError=null;csvErrorKind=null;
+  csvResultSynthetic=isSampleCsv(text);
+  csvSynthetic=csvResultSynthetic;
+  renderCsv();
+  if(!silent)logEv("حُلّلت إشارة CSV: "+csvRes.peakCount+" قمم وتردد مهيمن "+fmt(csvRes.domFreq,2)+" Hz","Biosignal CSV analysed: "+csvRes.peakCount+" peaks, dominant frequency "+fmt(csvRes.domFreq,2)+" Hz");
+ }catch(e){
+  csvRes=null;csvResultSynthetic=false;csvSynthetic=false;
+  csvRejectedOnError=Array.isArray(e.rejected)?e.rejected:[];
+  csvRejectedCountOnError=(typeof e.rejectedCount==="number")?e.rejectedCount:null;
+  csvWholeRejection=e.wholeRejection||null;
+  csvError={ar:e.ar||e.message,en:e.en||e.message};csvErrorKind="parse";
+  csvAnalysedText=text;csvDirty=false;
+  renderCsv();
+ }
+}
+function sampleCsv(){
+ const rows=["time_s,value"];
+ for(let k=0;k<=1000;k++){
+  const tt=k*0.01,phase=tt%(5/6);
+  const v=0.2+0.8*Math.exp(-Math.pow(phase-0.15,2)/(2*0.03*0.03))+0.05*Math.sin(2*Math.PI*0.25*tt);
+  rows.push(tt.toFixed(2)+","+v.toFixed(4));}
+ csvSampleText=rows.join("\n");
+ $("csvText").value=csvSampleText;analyseCsv(true);
+}
+$("csvRun").addEventListener("click",()=>analyseCsv(false));
+$("csvSample").addEventListener("click",()=>{sampleCsv();logEv("حُمّلت عيّنة إشارة اصطناعية موسومة","Labelled synthetic biosignal sample loaded");});
+["thrPct","minDistS"].forEach(id=>$(id).addEventListener("input",()=>{
+ if(csvRes&&!csvDirty&&!csvError){csvRes=analyseSignal({pts:csvRes.pts,rejected:csvRes.rejected});renderCsv();}
+ else{thrVal(id,id==="thrPct"?50:0.3,id==="thrPct"?5:0,id==="thrPct"?95:5);renderCsv();}
+}));
+$("csvText").addEventListener("input",()=>{
+ csvDirty=(csvAnalysedText===null)?$("csvText").value.trim().length>0:normCsvFingerprint($("csvText").value)!==normCsvFingerprint(csvAnalysedText);
+ csvSynthetic=isSampleCsv($("csvText").value);
+ if(csvRes||csvError)renderCsv();
+});
+$("csvFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ if(f.size>2*1024*1024){csvError={ar:"الملف أكبر من حد 2MB المعلن — النتيجة المعروضة قديمة",en:"File exceeds the declared 2 MB limit — shown result is stale"};
+  csvErrorKind="file";csvDirty=true;renderCsv();return;}
+ f.text().then(txt=>{$("csvText").value=txt;analyseCsv(false);})
+ .catch(()=>{csvError={ar:"تعذّرت قراءة الملف — النتيجة المعروضة قديمة",en:"Could not read the file — shown result is stale"};
+  csvErrorKind="file";csvDirty=true;renderCsv();});});
+$("rrText").addEventListener("input",compute);
+$("rrSample").addEventListener("click",()=>{$("rrText").value=RR_SAMPLE;compute();logEv("حُمّلت عيّنة RR اصطناعية موسومة","Labelled synthetic RR sample loaded");});
+// Export (formula-injection sanitised, no NaN/Infinity)
+function safeCell(s){if(typeof s==="number")return String(s);s=String(s);
+ if(/^[=+\-@|\t\r]/.test(s.trimStart()))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';}
+function cleanVal(v){if(typeof v==="number")return isFinite(v)?Number(v.toPrecision(8)):null;return v;}
+const VALID_DEFINITION="valid=true only when: no clamped/defaulted inputs, no amplifier saturation warning (amplifier_saturation), compliance within the labelled plausible range (compliance_absurd) and RC energy/peak current within the labelled realistic range (rc_absurd), RR list within the declared 10000-interval cap with at least 3 intervals, no rejected entries and QT below mean RR, empirical SpO2 not clipped, ratio R defined and perfusion index at or below 100%, SBP>DBP and CVP below MAP (SVR positive), Reynolds number at or below 2000, VT>VD, FEV1<=FVC, A-a gradient non-negative, saturation-only shunt defined, Doppler angle below 80 degrees, and CSV analysed without rejection/staleness, with no rejected rows, at least 2 detected peaks, uniform sampling, unclipped peak threshold/minimum distance, non-near-zero dominant amplitude and finite metrics; synthetic RR/CSV samples are flagged separately (rr_synthetic, csv_result_synthetic) and do not by themselves invalidate; educational model only, no diagnosis or clinical measurement";
+function currentInvalidReasons(){
+ const reasons=(R.invalidReasons||[]).slice();
+ if(R.rcAbsurd&&!reasons.includes("rc_absurd"))reasons.push("rc_absurd");
+ if(R.complianceAbsurd&&!reasons.includes("compliance_absurd"))reasons.push("compliance_absurd");
+ if(R.ampSaturation&&!reasons.includes("amplifier_saturation"))reasons.push("amplifier_saturation");
+ if(csvError)reasons.push(csvErrorKind==="file"?"csv_file_error":"csv_rejected");
+ if(csvDirty)reasons.push("csv_stale");
+ if(!csvRes&&!csvError)reasons.push("csv_not_analysed");
+ if(csvRes&&csvRes.rejected.length)reasons.push("csv_rejected_rows");
+ if(csvRes&&csvRes.peakCount<2)reasons.push("csv_fewer_than_2_peaks");
+ if(csvRes&&csvRes.nonuniform)reasons.push("csv_nonuniform_sampling");
+ const ts3=csvThrState();
+ if(ts3.thrClipped)reasons.push("csv_threshold_clipped");
+ if(ts3.distClipped)reasons.push("csv_min_peak_distance_clipped");
+ if(csvRes&&csvRes.domAmpNearZero)reasons.push("csv_dominant_amplitude_near_zero");
+ if(csvRes&&csvRes.nonfiniteMetrics)reasons.push("csv_nonfinite_metrics");
+ return reasons;
+}
+function exportRows(){
+ const r=R,i=r.inputs,h=r.hrv;
+ const reasons=currentInvalidReasons();
+ const rows=[["lab","LAB 23 Biomedical Engineering & Bioinstrumentation"],["exported_at",new Date().toISOString()],["valid",reasons.length===0],
+  ["valid_definition",VALID_DEFINITION],["invalid_reasons",reasons.join(";")||"none"],
+  ["clamped_inputs",r.bad.join(" ")||"none"],["educational_only_no_diagnosis",true]];
+ const unitSuffix=u=>({"°":"deg","°C":"degc","µV":"uv","µF":"uf","kΩ":"kohm","MΩ":"mohm","Ω":"ohm","cmH2O":"cmh2o","kg/m³":"kg_m3","mPa·s":"mpas","dB/cm/MHz":"db_per_cm_mhz","L/(mmol·cm)":"l_per_mmol_cm","mmol/L":"mmol_l","a.u.":"au","/min":"per_min","—":"dimensionless","%":"pct"}[u]||u.toLowerCase());
+ Object.values(CTL).flat().forEach(c=>{const suf=unitSuffix(c[3]);
+  rows.push(["input_"+c[0]+(c[0].endsWith("_"+suf)?"":"_"+suf),i[c[0]]]);});
+ rows.push(
+  ["attenuation_factor",r.atten],["attenuation_db",r.attenDb],["gain_linear",r.gainLin],
+  ["signal_after_attenuation_uv",r.sigInUv],["amplifier_output_mv",r.outMv],
+  ["cm_error_input_referred_uv",r.cmErrUv],["cm_error_output_mv",r.cmOutMv],
+  ["enbw_hz_single_pole_labelled",r.enbw],
+  ["johnson_noise_uv_rms_at_source",r.johnsonUv],["johnson_noise_uv_rms_after_divider",r.johnsonAttUv],
+  ["snr_db_johnson_only_unified_reference_labelled",r.snrDb],
+  ["amplifier_saturation_warning_no_rail_model",r.ampSaturation],
+  ["rr_n_valid",r.rr.vals.length],["rr_n_rejected",r.rr.rejected.length],["rr_n_total",r.rr.total],
+  ["rr_over_declared_cap_10000",!!r.rr.overCap],["rr_synthetic",r.rr.synthetic],
+  ["rr_min_ms",h?h.min:null],["rr_max_ms",h?h.max:null],
+  ["qt_clipped",r.qtClipped],["qt_ge_mean_rr",r.qtRrInconsistent],
+  ["rr_mean_ms",h?h.mean:null],["heart_rate_bpm",h?h.hr:null],
+  ["sdnn_ms_sample_labelled",h?h.sdnn:null],["rmssd_ms",h?h.rmssd:null],["pnn50_pct",h?h.pnn50:null],
+  ["qtc_bazett_ms_labelled",h?h.qtcB:null],["qtc_fridericia_ms_labelled",h?h.qtcF:null],
+  ["ratio_red_ac_dc",r.ratioRed],["ratio_ir_ac_dc",r.ratioIr],["ratio_of_ratios_r",r.ratioR],
+  ["spo2_raw_empirical_labelled_pct",r.spo2Raw],["spo2_shown_clipped_labelled_pct",r.spo2],["spo2_clipped",r.spo2Clipped],
+  ["perfusion_index_red_pct",r.piRed],["perfusion_index_ir_pct",r.piIr],
+  ["perfusion_index_impossible_gt_100pct",r.piImpossible],
+  ["beer_lambert_absorbance",r.absorbance],["transmittance",r.transmittance],
+  ["map_mmhg_approx_labelled",r.map],["pulse_pressure_mmhg",r.pulseP],
+  ["cardiac_output_l_min",r.co],["svr_wood_units",r.svrWood],["svr_dyn_s_cm5",r.svrDyn],
+  ["svr_nonpositive_cvp_ge_map",r.svrNonpositive],
+  ["poiseuille_resistance_pa_s_m3",r.poisR],["poiseuille_resistance_mmhg_s_ml",r.poisRmmHg],
+  ["vessel_flow_ml_min",r.flowMlMin],["vessel_mean_velocity_m_s",r.vel],
+  ["reynolds_number",r.reynolds],["wall_shear_stress_pa_labelled",r.shear],
+  ["minute_ventilation_l_min",r.minuteVent],["alveolar_ventilation_l_min",r.alveolarVent],
+  ["dead_space_fraction_pct",r.vdFrac],["fev1_fvc_ratio",r.fevRatio],
+  ["compliance_ml_cmh2o",r.compliance],["compliance_absurd_labelled_range",r.complianceAbsurd],["pao2_alveolar_mmhg_simplified_labelled",r.pao2Alv],
+  ["aa_gradient_mmhg",r.aaGrad],["shunt_fraction_pct_saturation_only_labelled",r.shunt],
+  ["ultrasound_wavelength_mm",r.lambdaMm],["axial_resolution_mm_approx_labelled",r.axialRes],
+  ["impedance_z1_mrayl",r.z1],["impedance_z2_mrayl",r.z2],
+  ["intensity_reflection_coefficient",r.reflI],
+  ["attenuation_one_way_db",r.attenOne],["attenuation_round_trip_db",r.attenRound],
+  ["doppler_velocity_m_s",r.dopplerV],["doppler_fd_per_m_s_hz",r.fdPerMs],
+  ["defib_stored_energy_j_educational",r.energy],["defib_tau_ms",r.tauMs],
+  ["defib_peak_current_a",r.iPeak],["defib_delivered_fraction_labelled",r.fracDel],
+  ["defib_delivered_energy_j_labelled",r.eDel],["defib_residual_voltage_v",r.vResid],
+  ["defib_absurd_energy_or_current_labelled",r.rcAbsurd],
+  ["csv_n_valid",csvRes?csvRes.n:null],
+  ["csv_n_rejected_rows",csvRes?csvRes.rejected.length:(csvRejectedCountOnError!==null?csvRejectedCountOnError:csvRejectedOnError.length)],
+  ["csv_rejected_rows_detail",(csvRes?csvRes.rejected:csvRejectedOnError).map(rj=>"row "+rj.row+": "+rj.en).join("; ")||"none"],
+  ["csv_whole_rejection",csvRes?"none":(csvWholeRejection||"none")],
+  ["csv_peak_count",csvRes?csvRes.peakCount:null],
+  ["csv_peak_times_s",csvRes?csvRes.peakTimes.map(t2=>Number(t2.toPrecision(8))).join(";"):null],
+  ["csv_threshold_pct",csvThrState().thrPct],
+  ["csv_threshold_pct_raw_entered",csvThrState().thrRaw],
+  ["csv_threshold_clipped",csvThrState().thrClipped],
+  ["csv_min_peak_distance_s",csvThrState().minDist],
+  ["csv_min_peak_distance_s_raw_entered",csvThrState().distRaw],
+  ["csv_min_peak_distance_clipped",csvThrState().distClipped],
+  ["csv_threshold_absolute",(csvRes&&!csvDirty&&!csvError)?csvRes.threshold:null],
+  ["csv_endpoint_peak_labelled",csvRes?csvRes.endpointPeak:null],
+  ["csv_dominant_amplitude_near_zero",csvRes?csvRes.domAmpNearZero:null],
+  ["csv_nonfinite_metrics",csvRes?csvRes.nonfiniteMetrics:null],
+  ["csv_mean_peak_interval_s",csvRes?csvRes.meanInterval:null],
+  ["csv_peak_heart_rate_bpm",csvRes?csvRes.peakHr:null],
+  ["csv_mean",csvRes?csvRes.mean:null],["csv_rms",csvRes?csvRes.rms:null],
+  ["csv_min",csvRes?csvRes.minV:null],["csv_max",csvRes?csvRes.maxV:null],["csv_range",csvRes?csvRes.range:null],
+  ["csv_duration_s",csvRes?csvRes.duration:null],["csv_mean_sample_rate_hz",csvRes?csvRes.sampleRate:null],
+  ["csv_dominant_frequency_hz_dft",csvRes?csvRes.domFreq:null],
+  ["csv_dominant_amplitude",csvRes?csvRes.domAmp:null],
+  ["csv_residual_rms",csvRes?csvRes.residRms:null],
+  ["csv_nonuniform_sampling",csvRes?csvRes.nonuniform:null],
+  ["csv_synthetic",csvRes?csvSynthetic:null],["csv_result_synthetic",csvRes?csvResultSynthetic:null],
+  ["csv_text_matches_sample",isSampleCsv($("csvText").value)],
+  ["csv_stale",csvDirty],["csv_rejected",csvErrorKind==="parse"]);
+ return rows.map(row=>[row[0],cleanVal(row[1])]);
+}
+function download(name,content,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+$("exportCsv").addEventListener("click",()=>{
+ download("lab-biomedical-bioinstrumentation-results.csv","metric,value\n"+exportRows().map(r=>safeCell(r[0])+","+safeCell(r[1]===null?"":r[1])).join("\n"),"text/csv");
+ logEv("صُدّرت النتائج CSV","Results exported as CSV");});
+$("exportJson").addEventListener("click",()=>{
+ const obj={};exportRows().forEach(r=>obj[r[0]]=r[1]);
+ download("lab-biomedical-bioinstrumentation-results.json",JSON.stringify(obj,null,2),"application/json");
+ logEv("صُدّرت النتائج JSON","Results exported as JSON");});
+// Language
+function applyLang(rerender){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(el=>{el.textContent=lang==="ar"?el.dataset.ar:el.dataset.en;});
+ document.querySelectorAll("[data-ar-label]").forEach(el=>{el.setAttribute("aria-label",lang==="ar"?el.dataset.arLabel:el.dataset.enLabel);});
+ $("langAr").setAttribute("aria-pressed",lang==="ar");$("langEn").setAttribute("aria-pressed",lang==="en");
+ $("sabInput").placeholder=lang==="ar"?"اسأل صابونة…":"Ask Sabouna…";
+ $("sabInput").setAttribute("aria-label",lang==="ar"?"سؤالك":"Your question");
+ $("sabClose").setAttribute("aria-label",lang==="ar"?"إغلاق":"Close");
+ $("sabBtn").setAttribute("aria-label",lang==="ar"?"صابونة AI":"Sabouna AI");
+ $("sabPanel").setAttribute("aria-label",lang==="ar"?"صابونة AI":"Sabouna AI");
+ $("csvFile").setAttribute("aria-label",lang==="ar"?"ملف CSV":"CSV file");
+ document.querySelectorAll("#eventLog li").forEach(li=>{if(li.dataset.ar)li.innerHTML="<b>"+escHtml(fmtClock(+li.dataset.ts))+"</b> "+escHtml(lang==="ar"?li.dataset.ar:li.dataset.en);});
+ renderQuick();
+ if(rerender){compute();renderCsv();}
+ const hello=document.querySelector("#sabMsgs .msg[data-hello]");if(hello)hello.textContent=T[lang].hello;
+}
+$("langAr").addEventListener("click",()=>{lang="ar";applyLang(true);});
+$("langEn").addEventListener("click",()=>{lang="en";applyLang(true);});
+// Sabouna AI
+const sabHistory=[];
+function sabMsg(text,who){const d=document.createElement("div");d.className="msg "+who;d.setAttribute("dir","auto");d.textContent=text;$("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=1e9;return d;}
+function renderQuick(){const t=T[lang];$("sabQuick").innerHTML=[t.q1,t.q2,t.q3,t.q4].map(q=>'<button type="button">'+q+"</button>").join("");
+ $("sabQuick").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>askSab(b.textContent)));}
+function localAnswer(q){
+ const s=String(q).toLowerCase(),r=R,ar=lang==="ar",h=r.hrv;
+ const ARB="(?<![\u0621-\u064A\u0671-\u06D3])",ARE="(?![\u0621-\u064A\u0671-\u06D3])";
+ if(new RegExp(ARB+"كيف أستخدم المختبر"+ARE).test(s)||/\bhow do i use this lab\b/.test(s))
+  return ar?"ابدأ بلوحة التحكم (14 مؤشراً حياً)، ثم غيّر مدخلات الوحدات الثماني: مضخّم حيوي، قلب وHRV وQTc، تأكسج نبضي تجريبي موسوم، ديناميكا دم، تنفس وغاز سنخي، موجات فوق صوتية ودوبلر، RC تعليمي، وإشارة CSV قمم/DFT. كل التقريبات موسومة وحدودها في قسم النظرية — تعليمي فقط لا تشخيص."
+           :"Start at the dashboard (14 live indicators), then change inputs in the eight modules: bioelectric amplifier, heart rate/HRV/QTc, labelled empirical pulse oximetry, hemodynamics, respiratory/alveolar gas, ultrasound/Doppler, educational RC, and biosignal CSV peaks/DFT. All approximations are labelled with limits in the theory section — educational only, no diagnosis.";
+ // theoretical questions are never hijacked by a stray possessive word
+ const theory=/(اشرح|عرّف|تعريف|لماذا|كيف يعمل|كيف تعمل|ما الفرق بين|explain|define|definition of|why does|how does)/.test(s)
+  &&!/كم|how much|how many/.test(s);
+ if(theory)return null;
+ const topic=(arPats,enPats)=>{
+  for(const p of arPats){
+   const re=new RegExp(ARB+"(?:"+p+")\\s+عندي"+ARE+"|"+ARB+"عندي\\s+(?:"+p+")"+ARE
+    +"|كم[^؟?]{0,40}?(?:"+p+")"+ARE+"|^\\s*(?:"+p+")\\s*[؟?]?\\s*$");
+   if(re.test(s))return true;}
+  for(const p of enPats)if(new RegExp("\\bmy\\s+(?:"+p+")\\b").test(s))return true;
+  return false;};
+ if(topic(["قمم الإشارة","تردد الإشارة","التردد المهيمن","قمم csv","إشارة csv"],
+          ["signal peaks","dominant frequency","csv peaks","csv signal"]))
+  return csvRes?(ar?((csvDirty?"نتيجة قديمة بعد تعديلك النص — أعد التحليل. ":"")+(csvResultSynthetic?"من العيّنة الاصطناعية الموسومة (ليست قياساتك): ":"من CSV الذي استوردته: ")+csvRes.peakCount+" قمم، معدل قلب من القمم "+(csvRes.peakHr===null?"—":fmt(csvRes.peakHr,1)+" bpm")+"، تردد مهيمن DFT ‏"+fmt(csvRes.domFreq,2)+" Hz بسعة "+fmt(csvRes.domAmp,3)+"، وبقايا RMS ‏"+fmt(csvRes.residRms,3)+(csvRes.rejected.length?"، و"+csvRes.rejected.length+" صفوف مرفوضة معروضة بأرقامها وأسبابها":"")+(csvRes.nonuniform?"، تحذير: عيّنات غير منتظمة فالتردد تقريبي (DFT يفترض انتظاماً موسوماً)":"")+(csvRes.endpointPeak?"، وقمة/هضبة قمة عند طرف الإشارة (endpoint peak) قد تكون مقطوعة":"")+(csvRes.domAmpNearZero?"، وسعة المهيمن قريبة من الصفر فلا تعتمد التردد":"")+".")
+                    :((csvDirty?"Stale result after your edit — re-analyse. ":"")+(csvResultSynthetic?"From the labelled synthetic sample (not your measurements): ":"From your imported CSV: ")+csvRes.peakCount+" peaks, peak heart rate "+(csvRes.peakHr===null?"—":fmt(csvRes.peakHr,1)+" bpm")+", DFT dominant frequency "+fmt(csvRes.domFreq,2)+" Hz with amplitude "+fmt(csvRes.domAmp,3)+", residual RMS "+fmt(csvRes.residRms,3)+(csvRes.rejected.length?", and "+csvRes.rejected.length+" rejected rows shown with numbers and reasons":"")+(csvRes.nonuniform?", warning: non-uniform samples so the frequency is approximate (DFT assumes labelled uniform sampling)":"")+(csvRes.endpointPeak?", and an endpoint peak/plateau may be truncated":"")+(csvRes.domAmpNearZero?", and the dominant amplitude is near zero so do not rely on the frequency":"")+"."))
+               :(ar?"لم تحلّل إشارة CSV بعد — الصق سلسلة time_s,value أو جرّب العيّنة الاصطناعية الموسومة في قسم CSV.":"No biosignal CSV analysed yet — paste a time_s,value series or try the labelled synthetic sample in the CSV section.");
+ if(topic(["طاقة مزيل الرجفان","مزيل الرجفان","المكثف","الثابت الزمني","تيار الذروة","الطاقة المسلّمة","الطاقة المسلمة","طاقة التفريغ","τ","rc"],
+          ["defibrillator energy","capacitor","time constant","peak current","delivered energy","rc energy"]))
+  {const tauTxt=fmt(r.tauMs,r.tauMs<1?4:r.tauMs<10?2:1);
+   return ar?("طاقة RC المخزنة عندك "+fmt(r.energy,1)+" J (½CV²)، τ="+tauTxt+" ms، تيار ذروة "+fmt(r.iPeak,3)+" A، ومُسلّمة عند القطع "+fmt(r.eDel,1)+" J ("+(r.fracDel===null?"لا كسر معرّف عند V=0":fmtPct(r.fracDel*100))+" بنموذج أسي مقطوع موسوم)"+(r.rcAbsurd?"، تحذير: طاقة أو تيار خارج أي نطاق واقعي موسوم":"")+" — فيزياء تعليمية فقط، لا استخدام سريري أبداً.")
+           :("Your stored RC energy is "+fmt(r.energy,1)+" J (½CV²), τ="+tauTxt+" ms, peak current "+fmt(r.iPeak,3)+" A, delivered at truncation "+fmt(r.eDel,1)+" J ("+(r.fracDel===null?"no fraction defined at V=0":fmtPct(r.fracDel*100))+" by the labelled truncated-exponential model)"+(r.rcAbsurd?", warning: energy or current outside any labelled realistic range":"")+" — educational physics only, never clinical use.");}
+ if(topic(["ما سرعة دوبلر","ما سرعة الدوبلر","سرعة دوبلر","دوبلر","طول الموجة فوق الصوتية","طول الموجة","معامل الانعكاس","الانعكاس","السقوط العمودي"],
+          ["doppler velocity","doppler","ultrasound wavelength","wavelength","reflection coefficient","reflection"]))
+  return ar?("سرعة دوبلر عندك "+fmt(r.dopplerV,3)+" m/s عند زاوية "+fmt(r.inputs.angle_deg,1)+"°"+(r.inputs.angle_deg>=80?" (تحذير شديد: ≥80° التقدير منهار)":r.inputs.angle_deg>=70?" (تحذير: ≥70° خطأ الزاوية يتضخم بقوة)":"")+"، طول الموجة "+fmt(r.lambdaMm,3)+" mm ودقة محورية تقريبية موسومة "+fmt(r.axialRes,3)+" mm، وانعكاس شدة "+fmtPct(r.reflI*100)+" عند سقوط عمودي فقط على حدّ مستوٍ (لا انكسار ولا تشتت في النموذج).")
+           :("Your Doppler velocity is "+fmt(r.dopplerV,3)+" m/s at angle "+fmt(r.inputs.angle_deg,1)+"°"+(r.inputs.angle_deg>=80?" (strong warning: at 80° and above the estimate collapses)":r.inputs.angle_deg>=70?" (warning: at 70° and above angle error amplifies strongly)":"")+", wavelength "+fmt(r.lambdaMm,3)+" mm, labelled approximate axial resolution "+fmt(r.axialRes,3)+" mm, intensity reflection "+fmtPct(r.reflI*100)+" at normal incidence only on a planar boundary (no refraction or scattering in the model).");
+ if(topic(["التهوية السنخية","التهوية","pao2","مطاوعة الرئة","المطاوعة","fev1/fvc","fev1","كسر تحويلة","كسر التحويلة","التحويلة","تحويلة","فرق a–a","a–a","a-a"],
+          ["alveolar ventilation","ventilation","pao2","lung compliance","compliance","fev1/fvc","fev1","shunt fraction","shunt","a-a gradient","a–a"]))
+  return ar?("تهويتك السنخية "+fmt(r.alveolarVent,2)+" L/min من دقيقة "+fmt(r.minuteVent,2)+" L/min، FEV1/FVC ‏"+(r.fevRatio===null?"غير معرّفة (FEV1>FVC)":fmtPct(r.fevRatio*100))+"، مطاوعتك "+fmt(r.compliance,1)+" mL/cmH2O"+(r.complianceAbsurd?" (تحذير: خارج نطاق معقول موسوم، قيمة عبثية محتملة)":"")+"، PAO2 المبسطة الموسومة "+fmt(r.pao2Alv,0)+" mmHg وفرق A–a ‏"+fmt(r.aaGrad,0)+" mmHg"+(r.aaGrad<0?" (تحذير: فرق A–a سالب — مدخلات غير متسقة)":"")+"، وكسر تحويلة تقريبي موسوم "+(r.shunt===null?"غير معرّف":fmtPct(r.shunt))+" — تعليمي لا تشخيص.")
+           :("Your alveolar ventilation is "+fmt(r.alveolarVent,2)+" L/min of minute "+fmt(r.minuteVent,2)+" L/min, FEV1/FVC "+(r.fevRatio===null?"undefined (FEV1>FVC)":fmtPct(r.fevRatio*100))+", compliance "+fmt(r.compliance,1)+" mL/cmH2O"+(r.complianceAbsurd?" (warning: outside a labelled plausible range, likely absurd)":"")+", labelled simplified PAO2 "+fmt(r.pao2Alv,0)+" mmHg and A–a difference "+fmt(r.aaGrad,0)+" mmHg"+(r.aaGrad<0?" (warning: negative A–a difference — inconsistent inputs)":"")+", labelled approximate shunt fraction "+(r.shunt===null?"undefined":fmtPct(r.shunt))+" — educational, not a diagnosis.");
+ if(topic(["النتاج القلبي","متوسط الضغط","مقاومة الأوعية","المقاومة الوعائية الجهازية","المقاومة الوعائية","تدفق بوازوي","بوازوي","رينولدز","القص الجداري","إجهاد القص","svr","map","reynolds"],
+          ["cardiac output","map","svr","systemic vascular resistance","poiseuille flow","poiseuille","reynolds number","reynolds","wall shear stress","wall shear"]))
+  {const bpNote=!r.bpOk?(ar?("تنبيه: ضغطا الدم غير متسقين — SBP ‏"+fmt(r.inputs.sbp_mmhg,0)+" ≤ DBP ‏"+fmt(r.inputs.dbp_mmhg,0)+" mmHg، فـMAP وضغط النبض وSVR غير معرّفة وتُعرض — حتى يصبح SBP أكبر من DBP. ")
+                             :("Warning: your blood pressures are inconsistent — SBP "+fmt(r.inputs.sbp_mmhg,0)+" ≤ DBP "+fmt(r.inputs.dbp_mmhg,0)+" mmHg, so MAP, pulse pressure and SVR are undefined and shown as — until SBP exceeds DBP. ")):"";
+   return ar?(bpNote+(r.bpOk?"MAP عندك "+fmt(r.map,1)+" mmHg (تقريب موسوم)، ":"")+"نتاجك القلبي "+fmt(r.co,2)+" L/min، SVR ‏"+(!r.bpOk?"غير معرّفة لعدم اتساق SBP≤DBP":r.svrNonpositive?"غير معرّفة لأن CVP≥MAP فتكون سالبة غير فيزيائية":fmt(r.svrWood,2)+" Wood ("+fmt(r.svrDyn,0)+" dyn·s·cm⁻⁵)")+"، تدفق الوعاء ببوازوي "+fmt(r.flowMlMin,1)+" mL/min، عدد رينولدز "+fmt(r.reynolds,0)+(r.reynolds>2000?" (تحذير: Re>2000 افتراض التدفق الطبقي ينهار)":"")+"، وإجهاد قص جداري "+fmt(r.shear,2)+" Pa بنموذج نيوتني صلب موسوم.")
+           :(bpNote+(r.bpOk?"Your MAP is "+fmt(r.map,1)+" mmHg (labelled approximation), ":"")+"cardiac output "+fmt(r.co,2)+" L/min, SVR "+(!r.bpOk?"undefined because SBP≤DBP is inconsistent":r.svrNonpositive?"undefined because CVP≥MAP would make it non-physically negative":fmt(r.svrWood,2)+" Wood ("+fmt(r.svrDyn,0)+" dyn·s·cm⁻⁵)")+", Poiseuille vessel flow "+fmt(r.flowMlMin,1)+" mL/min, Reynolds number "+fmt(r.reynolds,0)+(r.reynolds>2000?" (warning: Re>2000, the laminar-flow assumption collapses)":"")+", wall shear stress "+fmt(r.shear,2)+" Pa in the labelled Newtonian rigid model.");}
+ if(topic(["تشبع الأكسجين","مؤشر التروية","نسبة النسب","التأكسج","spo2"],
+          ["spo2","perfusion index","ratio of ratios","oxygen saturation"]))
+  {if(r.ratioR===null)
+    {const piNote=r.piImpossible?(ar?(" ومؤشر التروية مستحيل فيزيائياً فوق 100٪ (عند 660 nm هو "+fmtPct(r.piRed)+" وعند 940 nm هو "+fmtPct(r.piIr)+" — AC أكبر من DC لإشارة شدة غير سالبة، راجع AC/DC).")
+                                     :(" And the perfusion index is physically impossible above 100% ("+fmtPct(r.piRed)+" at 660 nm and "+fmtPct(r.piIr)+" at 940 nm — AC larger than DC for a non-negative intensity signal; check AC/DC).")):"";
+    return ar?("SpO2 عندك غير معرّفة: نسبة النسب R غير معرّفة لأن AC عند 940 nm صفر فلا نبض مرجعي — ارفع AC940 فوق الصفر."+piNote+" مؤشر التروية عند 940 nm هو "+fmtPct(r.piIr)+". المعايرة تجريبية موسومة تعليمية، ليست قياساً سريرياً.")
+             :("Your SpO2 is undefined: ratio of ratios R is undefined because AC at 940 nm is zero, so there is no reference pulse — raise AC940 above zero."+piNote+" Perfusion index at 940 nm is "+fmtPct(r.piIr)+". The calibration is labelled empirical and educational, not a clinical measurement.");}
+   return ar?("SpO2 عندك "+fmt(r.spo2,1)+"٪ بالمعايرة التجريبية الموسومة 110−25R عند R="+fmt(r.ratioR,3)+(r.spo2Clipped?" (مقصوصة إلى 70–100٪)":"")+"، ومؤشر التروية "+fmtPct(r.piIr)+" عند 940 nm"+(r.piImpossible?" (تحذير: مؤشر فوق 100٪ مستحيل فيزيائياً)":"")+" — تعليمي، ليس قياساً سريرياً.")
+           :("Your SpO2 is "+fmt(r.spo2,1)+"% from the labelled empirical calibration 110−25R at R="+fmt(r.ratioR,3)+(r.spo2Clipped?" (clipped to 70–100%)":"")+", perfusion index "+fmtPct(r.piIr)+" at 940 nm"+(r.piImpossible?" (warning: index above 100% is physically impossible)":"")+" — educational, not a clinical measurement.");}
+ if(topic(["معدل القلب","نبض القلب","فواصل rr","sdnn","rmssd","pnn50","qtc"],
+          ["heart rate","sdnn","rmssd","pnn50","qtc"]))
+  return h?(ar?((r.rr.synthetic?"من قائمة RR الاصطناعية الموسومة: ":"من قائمة RR التي أدخلتها: ")+"معدل قلبك "+fmt(h.hr,1)+" bpm من متوسط RR ‏"+fmt(h.mean,0)+" ms، SDNN ‏"+fmt(h.sdnn,1)+" ms (عيّني موسوم)، RMSSD ‏"+fmt(h.rmssd,1)+" ms، pNN50 ‏"+fmtPct(h.pnn50)+"، QTc Bazett ‏"+fmt(h.qtcB,0)+" ms وFridericia ‏"+fmt(h.qtcF,0)+" ms من متوسط RR (موسوم)"+(r.qtClipped?"، مع QT مقصوص إلى الحد":"")+(r.qtRrInconsistent?"، تحذير: QT≥متوسط RR مدخلان غير متسقين":"")+" — صيغ تعليمية لا تشخيص.")
+               :((r.rr.synthetic?"From the labelled synthetic RR list: ":"From your entered RR list: ")+"your heart rate is "+fmt(h.hr,1)+" bpm from mean RR "+fmt(h.mean,0)+" ms, SDNN "+fmt(h.sdnn,1)+" ms (labelled sample), RMSSD "+fmt(h.rmssd,1)+" ms, pNN50 "+fmtPct(h.pnn50)+", QTc Bazett "+fmt(h.qtcB,0)+" ms and Fridericia "+fmt(h.qtcF,0)+" ms from mean RR (labelled)"+(r.qtClipped?", with QT clipped to the limit":"")+(r.qtRrInconsistent?", warning: QT≥mean RR, inconsistent inputs":"")+" — educational formulas, not a diagnosis."))
+          :(ar?(r.rr.overCap?"قائمة RR عندك تتجاوز السقف المعلن 10000 فاصل فرُفضت كلها — قلّصها ثم اسألني.":"قائمة RR عندك غير صالحة أو قصيرة — صحّح القيم المرفوضة (200–3000 ms، 3 على الأقل، سقف 10000) في قسم القلب وHRV.")
+               :(r.rr.overCap?"Your RR list exceeds the declared 10000-interval cap and was rejected whole — trim it and ask again.":"Your RR list is invalid or too short — fix the rejected entries (200–3000 ms, at least 3, cap 10000) in the heart-rate & HRV section."));
+ if(topic(["مضخم الإشارة","المضخّم","المضخم","ضوضاء جونسون","خطأ النمط المشترك","توهين الإشارة","cmrr","snr"],
+          ["amplifier snr","johnson noise","cmrr error","amplifier","snr"]))
+  return ar?("مضخّمك: توهين مقسّم جهد "+fmtPct((1-r.atten)*100)+" فقد، كسب "+fmt(r.gainLin,0)+"× وخرج إشارة "+fmt(r.outMv,2)+" mV"+(r.ampSaturation?" (تحذير تشبّع موسوم: خرج عبثي ولا نموذج سكة تغذية)":"")+"، خطأ نمط مشترك مكافئ للدخل "+fmt(r.cmErrUv,2)+" µV، ضوضاء جونسون "+fmt(r.johnsonUv,3)+" µV عند المصدر بعرض نطاق مكافئ ENBW=(π/2)B، وSNR ‏"+fmt(r.snrDb,1)+" dB بمرجع موحّد بعد المقسّم نفسه وجونسون فقط (حد متفائل موسوم).")
+           :("Your amplifier: divider loss "+fmtPct((1-r.atten)*100)+", gain "+fmt(r.gainLin,0)+"×, signal output "+fmt(r.outMv,2)+" mV"+(r.ampSaturation?" (labelled saturation warning: absurd output, no supply-rail model)":"")+", input-referred CM error "+fmt(r.cmErrUv,2)+" µV, Johnson noise "+fmt(r.johnsonUv,3)+" µV at source with ENBW=(π/2)B, SNR "+fmt(r.snrDb,1)+" dB at a unified reference after the same divider, Johnson-only (labelled optimistic bound).");
+ return null;
+}
+let sabBusy=false;
+async function askSab(q){
+ q=(q||"").trim();if(!q||sabBusy)return;
+ sabMsg(q,"user");$("sabInput").value="";
+ const local=localAnswer(q);
+ if(local){sabMsg(local,"bot");return;}
+ sabBusy=true;$("sabSend").disabled=true;
+ const wait=sabMsg(T[lang].thinking,"bot");
+ try{
+  const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),20000);
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:q,project:"lab-biomedical-bioinstrumentation",lang:lang,history:sabHistory.slice(-10)})});
+  const data=await res.json().catch(()=>({}));
+  if(res.ok&&data.reply){wait.textContent=data.reply;sabHistory.push({role:"user",content:q},{role:"assistant",content:data.reply});}
+  else wait.textContent=T[lang].unavail;
+ }catch(e){wait.textContent=T[lang].unavail;}
+ sabBusy=false;$("sabSend").disabled=false;
+ $("sabMsgs").scrollTop=1e9;
+}
+$("sabForm").addEventListener("submit",e=>{e.preventDefault();askSab($("sabInput").value);});
+$("sabBtn").addEventListener("click",()=>{const p=$("sabPanel"),open=p.classList.toggle("open");$("sabBtn").setAttribute("aria-expanded",open);
+ if(open&&!$("sabMsgs").children.length){const h=sabMsg(T[lang].hello,"bot");h.dataset.hello="1";}if(open)$("sabInput").focus();});
+function closeSab(){$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();}
+$("sabClose").addEventListener("click",closeSab);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sabPanel").classList.contains("open"))closeSab();});
+document.addEventListener("pointermove",e=>{
+ const b=$("sabBtn").getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+ const dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1;
+ document.querySelectorAll("#sabBtn .pupil").forEach(p=>{p.style.transform="translate("+(dx/d*3)+"px,"+(dy/d*3.5)+"px)";});
+},{passive:true});
+document.addEventListener("touchmove",e=>{
+ const t=e.touches&&e.touches[0];if(!t)return;
+ const b=$("sabBtn").getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+ const dx=t.clientX-cx,dy=t.clientY-cy,d=Math.hypot(dx,dy)||1;
+ document.querySelectorAll("#sabBtn .pupil").forEach(p=>{p.style.transform="translate("+(dx/d*3)+"px,"+(dy/d*3.5)+"px)";});
+},{passive:true});
+buildCtl("amplifier",$("amplifierCtl"));buildCtl("hrv",$("hrvCtl"));buildCtl("oximetry",$("oximetryCtl"));
+buildCtl("hemodynamics",$("hemodynamicsCtl"));buildCtl("respiratory",$("respiratoryCtl"));buildCtl("ultrasound",$("ultrasoundCtl"));
+buildCtl("defibrillator",$("defibrillatorCtl"));
+compute();sampleCsv();applyLang(false);
+let rzT;window.addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(drawPlots,150);});
+logEv("حُمّل مختبر الهندسة الطبية الحيوية وأجهزة القياس الحيوية — 14 مؤشراً حياً","Biomedical engineering & bioinstrumentation lab loaded — 14 live indicators");
+</script>
+<script>
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — مشهد بطل حي + جسيمات أمامية ===== */
+(function(){
+"use strict";
+var THEME="wave",CAP="LAB 23 · BIOMEDICAL & BIOINSTRUMENTATION · LIVE";
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var COL=["#34ffb2","#38e1ff","#8a7dff","#ff5ea8","#ffd166"];
+function mkScene(){
+  var host=document.querySelector("header.hero, .hero, header, nav")||document.querySelector(".wrap,main,.container")||document.body;
+  var d=document.createElement("div");d.className="mz-scene";d.setAttribute("aria-hidden","true");
+  d.innerHTML='<canvas></canvas><div class="mz-cap">'+CAP+'</div>';
+  var nav=host.querySelector?host.querySelector("nav.top"):null;
+  if(nav){host.insertBefore(d,nav);}
+  else if(host===document.body||host.classList.contains("wrap")||host.tagName==="MAIN"){host.insertBefore(d,host.firstChild);}
+  else if(host.parentNode){host.parentNode.insertBefore(d,host.nextSibling);}
+  return d.querySelector("canvas");
+}
+var cv=mkScene(),ctx=cv.getContext("2d"),W=0,H=0,t=0,raf=0,running=true;
+var pc=document.createElement("canvas");pc.className="mz-particles";pc.setAttribute("aria-hidden","true");
+document.body.appendChild(pc);var px=pc.getContext("2d"),parts=[];
+function resize(){
+  var r=(cv.parentNode||cv).getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  W=Math.max(r.width,50);H=Math.max(r.height,50);
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  pc.width=innerWidth;pc.height=innerHeight;
+  var n=Math.min(46,Math.max(20,Math.round(innerWidth/28)));parts=[];
+  for(var i=0;i<n;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:1+Math.random()*2.2,s:.25+Math.random()*.7,c:COL[i%COL.length],p:Math.random()*6.28});
+}
+function glow(x,y,r,c){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();}
+function orbitScene(cx,cy,R){
+  glow(cx,cy,R*1.15,"rgba(56,225,255,.30)");
+  var g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+  g.addColorStop(0,"#7df3ff");g.addColorStop(.55,"#1d7fd6");g.addColorStop(1,"#062a5e");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();
+  ctx.strokeStyle="rgba(190,245,255,.55)";ctx.lineWidth=1;
+  for(var i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(cx,cy,R*Math.abs(Math.cos(t*.5+i*.63))+.01,R,0,0,6.283);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(cx,cy+i*R*.36,R*Math.cos(i*.36),R*.16,0,0,6.283);ctx.stroke();}
+  for(var k=0;k<4;k++){var rx=R*(1.45+k*.34),ry=rx*.42,tilt=-.42+k*.2;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.75;ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<3;s++){var a=t*(.55-k*.08)+s*2.09+k,sx=Math.cos(a)*rx,sy=Math.sin(a)*ry;
+      ctx.strokeStyle=COL[k];ctx.setLineDash([4,7]);ctx.lineDashOffset=-t*36;ctx.globalAlpha=.65;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sx,sy);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+      glow(sx,sy,17,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(sx,sy,3.4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  var pr=(t*46)%(R*1.9);ctx.strokeStyle="rgba(52,255,178,"+(0.75*(1-pr/(R*1.9)))+")";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,R+pr,0,6.283);ctx.stroke();
+}
+function networkScene(cx,cy,R){
+  var N=11,nodes=[];
+  for(var i=0;i<N;i++){var a=t*.22+i*(6.283/N),rr=R*(1.25+((i*37)%10)/16);
+    nodes.push({x:cx+Math.cos(a)*rr*1.55,y:cy+Math.sin(a)*rr*.72,c:COL[i%COL.length]});}
+  glow(cx,cy,R*1.5,"rgba(138,125,255,.34)");
+  nodes.forEach(function(n,i){
+    ctx.strokeStyle="rgba(56,225,255,.4)";ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(n.x,n.y);ctx.stroke();
+    var m=nodes[(i+1)%N];ctx.strokeStyle="rgba(138,125,255,.30)";
+    ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke();
+    var p=((t*.35)+(i*.17))%1;glow(cx+(n.x-cx)*p,cy+(n.y-cy)*p,13,n.c);
+    glow(n.x,n.y,24,n.c);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(n.x,n.y,4,0,6.283);ctx.fill();});
+  glow(cx,cy,44,"rgba(52,255,178,.8)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(cx,cy,11+Math.sin(t*3)*2,0,6.283);ctx.fill();
+}
+function waveScene(cx,cy,R){
+  for(var k=0;k<5;k++){ctx.strokeStyle=COL[k];ctx.lineWidth=2.6-k*.3;ctx.globalAlpha=.95-k*.13;
+    ctx.shadowColor=COL[k];ctx.shadowBlur=13;ctx.beginPath();
+    for(var x=0;x<=W;x+=5){var y=cy+Math.sin(x*.016+t*(1.6+k*.35)+k*1.25)*(26+k*13)*Math.sin(x/W*Math.PI);
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=1;}
+  for(var i=0;i<26;i++){var bx=(i/25)*W,bh=Math.abs(Math.sin(t*2.4+i*1.7))*(22+((i*53)%30));
+    ctx.fillStyle=COL[i%COL.length];ctx.globalAlpha=.5;
+    ctx.fillRect(bx-3,H-48-bh,6,bh);ctx.globalAlpha=1;}
+}
+function atomScene(cx,cy,R){
+  glow(cx,cy,R*1.4,"rgba(255,94,168,.30)");
+  for(var k=0;k<4;k++){ctx.save();ctx.translate(cx,cy);ctx.rotate(k*Math.PI/4+t*.14);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.8;ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.ellipse(0,0,R*1.9,R*.68,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<2;s++){var a=t*(1.1+k*.22)+s*Math.PI,ex=Math.cos(a)*R*1.9,ey=Math.sin(a)*R*.68;
+      glow(ex,ey,19,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ex,ey,4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  glow(cx,cy,52,"rgba(255,209,102,.85)");ctx.fillStyle="#fff7e0";
+  ctx.beginPath();ctx.arc(cx,cy,16+Math.sin(t*3.4)*3,0,6.283);ctx.fill();
+}
+function circuitScene(cx,cy,R){
+  ctx.lineWidth=2;
+  for(var i=0;i<14;i++){var y=24+i*((H-48)/13),x0=(i%3)*70+16;
+    ctx.strokeStyle=COL[i%COL.length];ctx.globalAlpha=.55;ctx.beginPath();
+    ctx.moveTo(x0,y);ctx.lineTo(cx-R+((i*67)%90),y);ctx.lineTo(cx-R+((i*67)%90),cy+((i%5)-2)*26);
+    ctx.lineTo(cx,cy+((i%5)-2)*26);ctx.stroke();ctx.globalAlpha=1;
+    var p=((t*.5)+(i*.13))%1;glow(x0+(cx-x0)*p,y,12,COL[i%COL.length]);}
+  var s=R*1.05;ctx.save();ctx.translate(cx,cy);
+  ctx.fillStyle="rgba(8,24,48,.92)";ctx.strokeStyle="#38e1ff";ctx.lineWidth=2.4;
+  ctx.shadowColor="#38e1ff";ctx.shadowBlur=26;
+  ctx.beginPath();ctx.roundRect(-s/2,-s/2,s,s,16);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+  ctx.strokeStyle="rgba(52,255,178,.85)";
+  for(var j=0;j<6;j++){var o=-s/2+12+j*(s-24)/5;
+    ctx.beginPath();ctx.moveTo(o,-s/2);ctx.lineTo(o,-s/2-20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(o,s/2);ctx.lineTo(o,s/2+20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-s/2,o);ctx.lineTo(-s/2-20,o);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(s/2,o);ctx.lineTo(s/2+20,o);ctx.stroke();}
+  glow(0,0,s*.62,"rgba(52,255,178,.55)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(0,0,13+Math.sin(t*3.2)*3,0,6.283);ctx.fill();ctx.restore();
+}
+function codeScene(cx,cy,R){
+  ctx.font="700 17px monospace";ctx.textAlign="center";
+  var glyphs="01<>{}[]();=+-*/#@$%";
+  for(var i=0;i<Math.floor(W/34);i++){var x=20+i*34,sp=44+((i*71)%70),off=(t*sp+i*97)%(H+160);
+    for(var j=0;j<7;j++){var y=off-j*24;if(y<8||y>H-8)continue;
+      ctx.fillStyle=COL[(i+j)%COL.length];ctx.globalAlpha=1-j*.13;
+      ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=j===0?14:0;
+      ctx.fillText(glyphs[(i*7+j+Math.floor(t*2))%glyphs.length],x,y);}}
+  ctx.shadowBlur=0;ctx.globalAlpha=1;glow(cx,cy,R*1.2,"rgba(52,255,178,.26)");
+}
+function draw(){
+  if(sceneVisible){ctx.clearRect(0,0,W,H);
+  var cx=W/2,cy=H/2-8,R=Math.min(W,H)*.27;
+  ({orbit:orbitScene,network:networkScene,wave:waveScene,atom:atomScene,
+    circuit:circuitScene,code:codeScene}[THEME]||networkScene)(cx,cy,R);}
+  px.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(function(p){p.y-=p.s;p.x+=Math.sin(t*1.4+p.p)*.35;
+    if(p.y<-6){p.y=innerHeight+6;p.x=Math.random()*innerWidth;}
+    px.globalAlpha=.55+.45*Math.sin(t*2.6+p.p);px.fillStyle=p.c;
+    px.beginPath();px.arc(p.x,p.y,p.r,0,6.283);px.fill();});
+  px.globalAlpha=1;
+}
+var lastTs=0,sceneVisible=true,lastDrawTs=0;
+function loop(ts){if(!running){raf=0;return;}
+  if(ts&&lastTs)t+=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts||0;
+  /* scene off-screen: particles keep drifting lightly (~30fps), never vanish or freeze */
+  if(sceneVisible||!ts||ts-lastDrawTs>=33){draw();lastDrawTs=ts||0;}
+  raf=requestAnimationFrame(loop);}
+if(window.IntersectionObserver){new IntersectionObserver(function(en){sceneVisible=en[0].isIntersecting;
+  if(running&&!raf&&!reduced){lastTs=0;lastDrawTs=0;raf=requestAnimationFrame(loop);}}).observe(cv.parentNode||cv);}
+resize();
+var rzSceneT=0;
+addEventListener("resize",function(){clearTimeout(rzSceneT);
+  rzSceneT=setTimeout(function(){resize();if(reduced){t=1.2;draw();px.clearRect(0,0,innerWidth,innerHeight);}},150);});
+document.addEventListener("visibilitychange",function(){
+  running=!document.hidden;
+  if(running&&!reduced&&!raf){lastTs=0;raf=requestAnimationFrame(loop);}
+  else if(!running){cancelAnimationFrame(raf);raf=0;}});
+var mqReduced=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):null;
+function applyReduced(){
+  reduced=!!(mqReduced&&mqReduced.matches);
+  if(reduced){cancelAnimationFrame(raf);raf=0;t=1.2;draw();px.clearRect(0,0,innerWidth,innerHeight);}
+  else if(running&&!raf){lastTs=0;raf=requestAnimationFrame(loop);}}
+if(mqReduced&&mqReduced.addEventListener)mqReduced.addEventListener("change",applyReduced);
+if(reduced){t=1.2;draw();px.clearRect(0,0,innerWidth,innerHeight);}
+else loop();
+})();
+
+
+</script>
+</body>
+</html>

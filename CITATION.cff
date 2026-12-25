@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 23 — Biomedical Engineering & Bioinstrumentation Lab"
+abstract: "Interactive bilingual educational university lab (MURTAZA ENGINEERING & TECHNOLOGY LABS): bioelectric amplifier with voltage-divider attenuation, CMRR error and Johnson noise; heart rate, HRV and labelled Bazett/Fridericia QTc formulas; pulse oximetry with a labelled empirical calibration; hemodynamics with MAP, cardiac output, SVR and Poiseuille flow; respiration with a labelled simplified alveolar-gas equation; ultrasound impedance, attenuation and Doppler velocity; educational defibrillator RC discharge physics; and biosignal CSV peak detection with DFT dominant frequency. Simplified and approximate models are labelled with documented limits. Educational only: no medical diagnosis and no clinical measurement."
+type: software
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-25"
+url: "https://murtaza-omr.github.io/lab-biomedical-bioinstrumentation/"
+repository-code: "https://github.com/Murtaza-omr/lab-biomedical-bioinstrumentation"
+license: MIT
+keywords:
+  - biomedical engineering
+  - bioinstrumentation
+  - HRV
+  - pulse oximetry
+  - hemodynamics
+  - Doppler ultrasound
+  - biosignal processing
